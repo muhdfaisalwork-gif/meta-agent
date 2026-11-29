@@ -532,7 +532,7 @@ mod tests {
                 r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"publish_post","arguments":{"platform":"x","text":"https://bad.link"}}}"#,
             ))
             .unwrap();
-        let resp2 = app.clone().oneshot(req_x_url).await.unwrap();
+        let resp2 = app.oneshot(req_x_url).await.unwrap();
         assert_eq!(resp2.status(), StatusCode::FORBIDDEN);
     }
 

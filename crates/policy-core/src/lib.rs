@@ -9,8 +9,8 @@ type HmacSha256 = Hmac<Sha256>;
 
 #[derive(Debug, Error)]
 pub enum PolicyError {
-    #[error("CaMeL/FIDES IFC violation: untrusted data from '{source}' cannot control tool selection or recipient")]
-    UntrustedControlFlow { source: String },
+    #[error("CaMeL/FIDES IFC violation: untrusted data from '{origin}' cannot control tool selection or recipient")]
+    UntrustedControlFlow { origin: String },
     #[error("Confidentiality violation: secret/PII data cannot flow to public sink '{sink}'")]
     ConfidentialityLeak { sink: String },
     #[error("Progent privilege gate blocked tool '{tool}': {reason}")]
@@ -77,7 +77,7 @@ impl<T> IfcLabeledValue<T> {
     pub fn assert_can_select_tool_or_recipient(&self) -> Result<&T, PolicyError> {
         if self.integrity == IntegrityLevel::Untrusted {
             return Err(PolicyError::UntrustedControlFlow {
-                source: self.provenance.clone(),
+                origin: self.provenance.clone(),
             });
         }
         Ok(&self.value)
@@ -273,7 +273,7 @@ impl ProgentPolicyGate {
     ) -> Result<RiskTier, PolicyError> {
         if proposal.caller_integrity == IntegrityLevel::Untrusted {
             return Err(PolicyError::UntrustedControlFlow {
-                source: format!("tool_call:{}", proposal.tool_name),
+                origin: format!("tool_call:{}", proposal.tool_name),
             });
         }
 
