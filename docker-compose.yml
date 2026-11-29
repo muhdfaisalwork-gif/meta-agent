@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nexus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexus_local_password}
+      POSTGRES_DB: ${POSTGRES_DB:-nexus_memory}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/001_memory_schema.sql:/docker-entrypoint-initdb.d/001_memory_schema.sql:ro
+
+  nats:
+    image: nats:2.15.3-alpine
+    command: ["-js", "-sd", "/data", "-m", "8222"]
+    ports:
+      - "127.0.0.1:4222:4222"
+      - "127.0.0.1:8222:8222"
+    volumes:
+      - natsdata:/data
+
+  restate:
+    image: docker.restate.dev/restatedev/restate:latest
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:9070:9070"
+      - "127.0.0.1:9071:9071"
+    volumes:
+      - restatedata:/restate-data
+
+  bifrost:
+    image: ghcr.io/maximhq/bifrost:latest
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./config/bifrost.yaml:/app/config.yaml:ro
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+
+  nango:
+    image: nangohq/nango-server:latest
+    ports:
+      - "127.0.0.1:3003:3003"
+    environment:
+      NANGO_DB_HOST: postgres
+      NANGO_DB_PORT: "5432"
+      NANGO_DB_USER: ${POSTGRES_USER:-nexus}
+      NANGO_DB_PASSWORD: ${POSTGRES_PASSWORD:-nexus_local_password}
+      NANGO_DB_NAME: ${POSTGRES_DB:-nexus_memory}
+      NANGO_ENCRYPTION_KEY: ${NANGO_ENCRYPTION_KEY:-0123456789abcdef0123456789abcdef}
+    depends_on:
+      - postgres
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    command: ["--config=/etc/otel-collector.yaml"]
+    volumes:
+      - ./config/otel-collector.yaml:/etc/otel-collector.yaml:ro
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+
+volumes:
+  pgdata:
+  natsdata:
+  restatedata:

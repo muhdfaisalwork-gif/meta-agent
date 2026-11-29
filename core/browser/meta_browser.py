@@ -29,7 +29,16 @@ class MetaBrowserEngine:
         self.cookies_txt_path = os.path.join(self.chrome_profile_dir, "cookies.txt")
         self.guardrails = AntiBanGuardrails()
 
+    def is_patchright_available(self) -> bool:
+        try:
+            import patchright  # type: ignore
+            return True
+        except ImportError:
+            return False
+
     def is_playwright_available(self) -> bool:
+        if self.is_patchright_available():
+            return True
         try:
             import playwright
             return True
@@ -90,25 +99,33 @@ class MetaBrowserEngine:
         use_headless = self.headless if headless is None else headless
         channels = ["chrome", "msedge", None]
         errors = []
+        using_patchright = "patchright" in getattr(type(playwright_instance), "__module__", "")
 
         for ch in channels:
             try:
-                kwargs: Dict[str, Any] = {
-                    "user_data_dir": self.chrome_profile_dir,
-                    "headless": use_headless,
-                    "user_agent": (
-                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
-                    ),
-                    "ignore_default_args": ["--enable-automation"],
-                    "args": [
-                        "--disable-blink-features=AutomationControlled",
-                        "--no-first-run",
-                        "--no-default-browser-check",
-                        "--disable-infobars"
-                    ],
-                    "viewport": {"width": 1366, "height": 860}
-                }
+                if using_patchright:
+                    kwargs: Dict[str, Any] = {
+                        "user_data_dir": self.chrome_profile_dir,
+                        "headless": use_headless,
+                        "no_viewport": True,
+                    }
+                else:
+                    kwargs = {
+                        "user_data_dir": self.chrome_profile_dir,
+                        "headless": use_headless,
+                        "user_agent": (
+                            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
+                        ),
+                        "ignore_default_args": ["--enable-automation"],
+                        "args": [
+                            "--disable-blink-features=AutomationControlled",
+                            "--no-first-run",
+                            "--no-default-browser-check",
+                            "--disable-infobars"
+                        ],
+                        "viewport": {"width": 1366, "height": 860}
+                    }
                 if ch:
                     kwargs["channel"] = ch
                 ctx = playwright_instance.chromium.launch_persistent_context(**kwargs)

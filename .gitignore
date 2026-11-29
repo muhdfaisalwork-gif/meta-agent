@@ -13,10 +13,17 @@ ready_to_post/*.png
 music_library/*.mp3
 logs/*.log
 
-# Python Cache
+# Python Cache & Virtualenvs
 __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
 .venv/
 venv/
+
+# Rust / Cargo Build Artifacts
+target/
+Cargo.lock
+
+# Scratch / Working Notes
+Social Media code .md

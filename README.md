@@ -1,18 +1,19 @@
 # 🎬 Meta Nexus Agent — Zero-API Facebook & Instagram Autonomous Studio
 
 <p align="center">
-  <a href="https://github.com/muhdfaisalwork-gif/meta-agent/actions"><img src="https://img.shields.io/badge/Tests-10%2F10%20Passing-brightgreen?logo=github-actions&logoColor=white" alt="Tests"></a>
-  <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP-Protocol%202024--11--05-blue?logo=anthropic&logoColor=white" alt="MCP Server"></a>
-  <a href="https://ollama.com/"><img src="https://img.shields.io/badge/Ollama-100%25%20Offline%20Ready-black?logo=ollama&logoColor=white" alt="Ollama Local"></a>
+  <a href="https://github.com/muhdfaisalwork-gif/meta-agent/actions"><img src="https://img.shields.io/badge/Tests-Passing-brightgreen?logo=github-actions&logoColor=white" alt="Tests"></a>
+  <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP-2026--07--28%20%2B%20A2A%20v1.0-blue?logo=anthropic&logoColor=white" alt="MCP Server"></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Control%20Plane-Rust%20%2B%20Wasmtime-orange?logo=rust&logoColor=white" alt="Rust Control Plane"></a>
+  <a href="https://ollama.com/"><img src="https://img.shields.io/badge/Ollama%20%2B%20Bifrost-100%25%20Local%20Ready-black?logo=ollama&logoColor=white" alt="Ollama Local"></a>
   <a href="https://github.com/yt-dlp/yt-dlp"><img src="https://img.shields.io/badge/yt--dlp-Saved%20Reels%20Extractor-red?logo=youtube&logoColor=white" alt="yt-dlp"></a>
   <a href="https://ffmpeg.org/"><img src="https://img.shields.io/badge/FFmpeg-Audio%20%26%20Reel%20Studio-007808?logo=ffmpeg&logoColor=white" alt="FFmpeg"></a>
-  <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Playwright-Stealth%20Persistent-2EAD33?logo=playwright&logoColor=white" alt="Playwright"></a>
+  <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Patchright%20%2F%20Playwright-Stealth%20Persistent-2EAD33?logo=playwright&logoColor=white" alt="Playwright"></a>
   <a href="#license"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
 <p align="center">
-  <b>The #1 Free, Open-Source Zero-API Alternative to Hootsuite, Later & ManyChat for Facebook & Instagram.</b><br>
-  Powered by <b>Playwright Persistent Chrome Context</b>, <b>yt-dlp</b>, <b>FFmpeg Audio Studio</b>, an <b>Automated Excel Master Sheet (`saved_videos_log.xlsx`)</b>, an <b>82-Rule Humanizer Gate</b>, <b>Local Ollama</b>, and native <b>Claude / Cursor MCP Server</b> support.
+  <b>The #1 Free, Open-Source Two-Plane Rust + Python Alternative to Hootsuite, Later & ManyChat for Multi-Platform Social Media Automation.</b><br>
+  Combines a <b>Rust Control Plane</b> (CaMeL/FIDES IFC, Progent Privilege Gate, HMAC Approvals, Restate Virtual Objects, Wasmtime, Stateless <b>MCP 2026-07-28</b> &amp; <b>A2A v1.0</b>) with a <b>Python Execution Plane</b> (<b>Patchright/Playwright</b>, <b>yt-dlp</b>, <b>FFmpeg</b>, <b>6 YouTube Linters</b>, <b>82-Rule Humanizer</b>, <b>LinUCB Bandits</b>, <b>Bifrost</b> &amp; <b>Local Ollama</b>).
 </p>
 
 ---
@@ -106,8 +107,13 @@ G:\Meta agent\
 ├── 05_fb_publisher_commenter.py # Phase 4 & 5: Playwright UI automation for Facebook Reels, Posts & Comments
 ├── main_agent.py                # Master CLI / AI controller that orchestrates all modules
 ├── run.py                       # FastAPI Web Studio Dashboard launcher (:8005)
-├── run_mcp.py                   # Model Context Protocol (MCP) Server for Claude Desktop & Cursor
-└── launch.bat                   # 1-Click Windows Studio Launcher
+├── run_mcp.py                   # Model Context Protocol (MCP 2026-07-28) Server for Claude Desktop & Cursor
+├── launch.bat                   # 1-Click Windows Studio Launcher
+├── crates\                      # Rust Control Plane (policy-core, scrubber-pyo3, control-plane :8090)
+├── python_workers\              # Python Execution Plane (linters, FFmpeg factory, LinUCB, quarantined triage)
+├── config\                      # Bifrost LLM Gateway & OTel Collector secret-redacting pipelines
+├── sql\                         # PostgreSQL Memory Tax archive + MEMGUARD Story Bank + bi-temporal CRM schema
+└── docker-compose.yml           # Postgres 17, NATS JetStream, Restate, Bifrost, Nango & OTel Collector
 ```
 
 ---

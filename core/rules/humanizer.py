@@ -1,5 +1,5 @@
 import re
-from typing import Dict, Any, Tuple
+from typing import Dict, Any, Optional, Tuple
 from .rules_engine import RulesEngine
 
 REPLACEMENT_MAP = {
@@ -107,3 +107,23 @@ class Humanizer:
         audit = RulesEngine.audit_text(cleaned)
         audit["changes_made"] = changes
         return cleaned, audit
+
+    @staticmethod
+    def scrub_v2(
+        text: str,
+        valid_receipts: Optional[list] = None,
+        platform: str = "instagram",
+    ) -> Dict[str, Any]:
+        """Runs the v2 82-rule 4-pass TextScrubber82 gate (PyO3 or pure-Python mirror)."""
+        from python_workers.policy_bridge import TextScrubber82
+
+        cleaned = Humanizer.extract_clean_candidate(text)
+        report = TextScrubber82().scrub_four_pass(
+            cleaned, valid_receipts=valid_receipts, platform=platform
+        )
+        return {
+            "passed": report.passed,
+            "scrubbed_text": report.scrubbed_text,
+            "violations": report.violations,
+            "verified_receipts": report.verified_receipts,
+        }

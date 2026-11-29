@@ -31,3 +31,26 @@ jobs:
       - name: Run Automated Pytest Suite
         run: |
           python -m pytest -v
+
+      - name: Run npm Package Check
+        run: |
+          npm test
+
+  rust-check-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Check Clippy (-D warnings)
+        run: |
+          cargo clippy --workspace --exclude scrubber-pyo3 --all-targets -- -D warnings
+
+      - name: Run Rust Control Plane & Policy Tests
+        run: |
+          cargo test --workspace --exclude scrubber-pyo3
+          cargo check -p scrubber-pyo3

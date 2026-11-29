@@ -1,0 +1,18 @@
+[package]
+name = "scrubber-pyo3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "nexus_scrubber"
+crate-type = ["cdylib"]
+
+[features]
+default = []
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+policy-core = { path = "../policy-core" }
+pyo3 = "0.27"
+serde_json.workspace = true

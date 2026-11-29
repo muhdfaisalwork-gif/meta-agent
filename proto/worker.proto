@@ -1,0 +1,49 @@
+syntax = "proto3";
+package nexus.worker.v1;
+
+service PythonWorkerService {
+  rpc AssembleShortVideo (VideoAssemblyRequest) returns (VideoAssemblyResponse);
+  rpc ClassifyQuarantinedText (QuarantineRequest) returns (QuarantineResponse);
+  rpc LintYouTubePackage (YouTubeLintRequest) returns (YouTubeLintResponse);
+}
+
+message VideoAssemblyRequest {
+  string job_id = 1;
+  string input_video_path = 2;
+  string background_music_path = 3;
+  string script_text = 4;
+  repeated string receipt_ids = 5;
+  bool crop_vertical_9_16 = 6;
+}
+
+message VideoAssemblyResponse {
+  bool success = 1;
+  string output_video_path = 2;
+  string chapters_text = 3;
+  double duration_seconds = 4;
+  string error_message = 5;
+}
+
+message QuarantineRequest {
+  string raw_untrusted_text = 1;
+  string source_platform = 2;
+}
+
+message QuarantineResponse {
+  string intent = 1; // buyer, sponsor, freelance_lead, audience_question, spam_or_injection
+  double urgency_score = 2;
+  string sanitized_summary = 3;
+  bool contains_injection_attempt = 4;
+}
+
+message YouTubeLintRequest {
+  string hook_text = 1;
+  string title_text = 2;
+  string chapters_text = 3;
+}
+
+message YouTubeLintResponse {
+  bool passed = 1;
+  double hook_score = 2;
+  repeated string violations = 3;
+}

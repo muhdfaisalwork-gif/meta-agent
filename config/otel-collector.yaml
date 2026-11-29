@@ -1,0 +1,40 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 127.0.0.1:4317
+      http:
+        endpoint: 127.0.0.1:4318
+
+processors:
+  batch:
+    timeout: 2s
+  attributes/redact_secrets:
+    actions:
+      - key: http.request.header.authorization
+        action: delete
+      - key: http.request.header.cookie
+        action: delete
+      - key: oauth.access_token
+        action: delete
+      - key: prospect.email
+        action: hash
+      - key: prospect.phone
+        action: hash
+  transform/redact_prompts:
+    trace_statements:
+      - context: span
+        statements:
+          - replace_pattern(attributes["gen_ai.prompt"], "(?i)(bearer\\s+[a-zA-Z0-9_\\-\\.]+)", "[REDACTED_TOKEN]")
+          - replace_pattern(attributes["gen_ai.prompt"], "(?i)(sessionid=[^;\\s]+)", "[REDACTED_COOKIE]")
+
+exporters:
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [attributes/redact_secrets, transform/redact_prompts, batch]
+      exporters: [debug]

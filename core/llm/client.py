@@ -115,6 +115,47 @@ class UniversalLLMClient:
     ) -> Dict[str, Any]:
         prov = self.active_provider
 
+        # 0. Try Self-Hosted Bifrost Gateway if configured (with cached voice.md prefix)
+        bifrost_url = (_get_db_setting("BIFROST_BASE_URL") or os.getenv("BIFROST_BASE_URL", "")).strip()
+        if prov == "bifrost" or bifrost_url:
+            endpoint = (bifrost_url or "http://127.0.0.1:8000").rstrip("/") + "/v1/chat/completions"
+            voice_path = os.path.join(
+                os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                "voice.md",
+            )
+            routed_messages = list(messages)
+            if os.path.exists(voice_path):
+                try:
+                    with open(voice_path, "r", encoding="utf-8") as vf:
+                        voice_prefix = vf.read().strip()
+                    if voice_prefix:
+                        routed_messages = [{"role": "system", "content": voice_prefix}] + routed_messages
+                except Exception:
+                    pass
+            try:
+                r = requests.post(
+                    endpoint,
+                    json={
+                        "model": os.getenv("BIFROST_ROUTE", "drafting_and_strategy"),
+                        "messages": routed_messages,
+                        "temperature": temperature,
+                        "max_tokens": max_tokens,
+                    },
+                    timeout=20,
+                )
+                if r.status_code == 200:
+                    choices = r.json().get("choices", [])
+                    if choices:
+                        content = choices[0].get("message", {}).get("content", "")
+                        if content:
+                            return {
+                                "content": content,
+                                "model_used": r.json().get("model", "bifrost-routed"),
+                                "provider": "bifrost",
+                            }
+            except Exception as e:
+                logger.debug(f"Bifrost gateway fallback check: {e}")
+
         # 1. Try Local Ollama
         if prov == "ollama" or self.is_ollama_online():
             try:
