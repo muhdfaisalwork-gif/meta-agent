@@ -1,3 +1,12 @@
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 function showBanner(msg) {
     const b = document.getElementById('status-banner');
     const t = document.getElementById('status-banner-text');
@@ -22,12 +31,212 @@ function switchTab(tabId) {
         activeBtn.classList.remove('text-slate-400');
     }
 
+    if (tabId === 'skills') loadMarketingSkills();
+    if (tabId === 'approvals') loadA2ACard();
     if (tabId === 'sheet') loadSheetRows();
     if (tabId === 'comments') loadCommentsLog();
     if (tabId === 'brain') loadBrainData();
     if (tabId === 'seo') {
         loadSeoAudit();
         loadLaunchPack();
+    }
+}
+
+async function loadMarketingSkills() {
+    const source = document.getElementById('skills-source-filter')?.value || '';
+    const query = document.getElementById('skills-search-input')?.value.trim() || '';
+    const params = new URLSearchParams();
+    if (source) params.set('source', source);
+    if (query) params.set('query', query);
+
+    const listBox = document.getElementById('skills-list-box');
+    const badge = document.getElementById('skills-manifest-badge');
+    try {
+        const res = await fetch(`/api/v2/skills?${params.toString()}`);
+        const data = await res.json();
+        if (!res.ok) {
+            listBox.innerHTML = `<div class="p-3 text-rose-400">${escapeHtml(data.detail || 'Verification failed')}</div>`;
+            if (badge) badge.textContent = 'Manifest Error';
+            return;
+        }
+        const skills = data.skills || [];
+        if (badge) badge.textContent = `${skills.length} skills verified`;
+        if (skills.length === 0) {
+            listBox.innerHTML = `<div class="p-4 text-slate-500">No skills match the current filter.</div>`;
+            return;
+        }
+        listBox.innerHTML = '';
+        skills.forEach(s => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-left bg-dark-900 hover:bg-dark-700 border border-dark-700 rounded-lg p-3 transition block';
+            btn.onclick = () => inspectMarketingSkill(s.slug);
+
+            const top = document.createElement('div');
+            top.className = 'flex items-center justify-between gap-2 mb-1';
+            const titleEl = document.createElement('span');
+            titleEl.className = 'font-mono font-semibold text-slate-100';
+            titleEl.textContent = s.slug;
+            const catEl = document.createElement('span');
+            catEl.className = 'text-[10px] font-mono bg-dark-800 border border-dark-600 text-slate-300 px-2 py-0.5 rounded';
+            catEl.textContent = `${s.source} · ${s.category}`;
+            top.appendChild(titleEl);
+            top.appendChild(catEl);
+
+            const descEl = document.createElement('p');
+            descEl.className = 'text-[11px] text-slate-400 line-clamp-2';
+            descEl.textContent = s.description || 'No description';
+
+            btn.appendChild(top);
+            btn.appendChild(descEl);
+            listBox.appendChild(btn);
+        });
+    } catch (e) {
+        if (listBox) listBox.innerHTML = `<div class="p-3 text-rose-400">${escapeHtml(e.message)}</div>`;
+    }
+}
+
+async function verifySkillsManifest() {
+    const badge = document.getElementById('skills-manifest-badge');
+    try {
+        const res = await fetch('/api/v2/skills/verify', { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) {
+            if (badge) badge.textContent = 'Tamper Detected';
+            showBanner(`Manifest verification failed: ${data.detail || 'Policy error'}`);
+            return;
+        }
+        if (badge) badge.textContent = `SHA-256 OK (${data.file_count} files)`;
+        showBanner(`Verified ${data.file_count} pinned skill markdown files with zero policy violations.`);
+    } catch (e) {
+        showBanner(`Verification error: ${e.message}`);
+    }
+}
+
+async function inspectMarketingSkill(slug) {
+    const titleEl = document.getElementById('skill-detail-title');
+    const metaEl = document.getElementById('skill-detail-meta');
+    const bodyEl = document.getElementById('skill-detail-content');
+    const encodedPath = slug.split('/').map(encodeURIComponent).join('/');
+    try {
+        const res = await fetch(`/api/v2/skills/${encodedPath}?include_references=true&grounded=true`);
+        const data = await res.json();
+        if (!res.ok) {
+            titleEl.textContent = `Error loading ${slug}`;
+            bodyEl.textContent = data.detail || 'Failed to load skill';
+            return;
+        }
+        titleEl.textContent = `${data.slug} (${data.name})`;
+        metaEl.textContent = `source=${data.source} | category=${data.category} | sha256=${(data.sha256 || '').slice(0, 12)}... | refs=${(data.references || []).length}`;
+        bodyEl.textContent = data.content || '';
+    } catch (e) {
+        bodyEl.textContent = e.message;
+    }
+}
+
+async function runYoutubeLint() {
+    const outEl = document.getElementById('yt-lint-output');
+    const payload = {
+        title_text: document.getElementById('yt-title').value,
+        thumb_text: document.getElementById('yt-thumb').value,
+        video_duration_sec: parseInt(document.getElementById('yt-duration').value || '600', 10),
+        hook_text: document.getElementById('yt-hook').value,
+        chapters_text: document.getElementById('yt-chapters').value
+    };
+    try {
+        const res = await fetch('/api/v2/lint/youtube', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        outEl.textContent = JSON.stringify(data, null, 2);
+        showBanner(`YouTube Linter finished: passed=${Boolean(data.passed)}`);
+    } catch (e) {
+        outEl.textContent = e.message;
+    }
+}
+
+async function runV2Scrubber() {
+    const outEl = document.getElementById('scrub-output');
+    const rawReceipts = document.getElementById('scrub-receipts').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+    const payload = {
+        platform: document.getElementById('scrub-platform').value,
+        text: document.getElementById('scrub-input').value,
+        valid_receipts: rawReceipts
+    };
+    try {
+        const res = await fetch('/api/v2/scrubber/check', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        outEl.textContent = JSON.stringify(data, null, 2);
+        showBanner(`Text Gate check: passed=${Boolean(data.passed)}`);
+    } catch (e) {
+        outEl.textContent = e.message;
+    }
+}
+
+async function runInboundTriage() {
+    const outEl = document.getElementById('triage-output');
+    const payload = {
+        platform: document.getElementById('triage-platform').value,
+        raw_text: document.getElementById('triage-input').value
+    };
+    try {
+        const res = await fetch('/api/v2/triage', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        outEl.textContent = JSON.stringify(data, null, 2);
+    } catch (e) {
+        outEl.textContent = e.message;
+    }
+}
+
+async function issueApprovalToken() {
+    const outEl = document.getElementById('approval-output');
+    const key = document.getElementById('approval-key').value.trim();
+    const toolName = document.getElementById('approval-tool').value;
+    const platform = document.getElementById('approval-platform').value.trim() || 'x';
+    let parsedArgs = {};
+    try {
+        parsedArgs = JSON.parse(document.getElementById('approval-args').value || '{}');
+    } catch (e) {
+        outEl.textContent = `Invalid JSON arguments: ${e.message}`;
+        return;
+    }
+    try {
+        const res = await fetch('/api/v2/policy/issue-approval', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Nexus-Approver-Key': key
+            },
+            body: JSON.stringify({ tool_name: toolName, platform, arguments: parsedArgs, ttl_secs: 300 })
+        });
+        const data = await res.json();
+        outEl.textContent = JSON.stringify(data, null, 2);
+    } catch (e) {
+        outEl.textContent = e.message;
+    }
+}
+
+async function loadA2ACard() {
+    const el = document.getElementById('a2a-card-output');
+    try {
+        const res = await fetch('/.well-known/agent.json');
+        const data = await res.json();
+        el.textContent = JSON.stringify(data, null, 2);
+    } catch (e) {
+        el.textContent = e.message;
     }
 }
 
@@ -40,12 +249,12 @@ async function loadSeoAudit() {
         document.getElementById('seo-gh-cmd').textContent = data.gh_cli_command || '';
         const box = document.getElementById('seo-checklist-box');
         box.innerHTML = (data.checklist || []).map(item => `
-            <div class="flex items-center justify-between bg-dark-900 border border-dark-700 px-3.5 py-2 rounded-xl">
+            <div class="flex items-center justify-between bg-dark-900 border border-dark-700 px-3.5 py-2 rounded-lg">
                 <div>
-                    <strong class="text-slate-200">${item.item}</strong>
-                    <span class="text-slate-400 ml-2">${item.note}</span>
+                    <strong class="text-slate-200">${escapeHtml(item.item)}</strong>
+                    <span class="text-slate-400 ml-2">${escapeHtml(item.note)}</span>
                 </div>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-mono ${item.status === 'pass' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${item.status.toUpperCase()}</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono ${item.status === 'pass' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">${escapeHtml((item.status || '').toUpperCase())}</span>
             </div>
         `).join('');
     } catch (e) {
@@ -67,7 +276,7 @@ async function applyOptimizedReadme() {
         body: JSON.stringify({ apply: true })
     });
     const data = await res.json();
-    showBanner(`Optimized README.md written to disk (${data.byte_count} bytes)!`);
+    showBanner(`Optimized README.md written to disk (${data.byte_count} bytes).`);
     loadSeoAudit();
 }
 
@@ -136,26 +345,26 @@ async function loadSheetRows() {
         const tbody = document.getElementById('sheet-table-body');
         const rows = data.rows || [];
         if (rows.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No saved videos in sheet yet. Click "Run Full Autonomous Cycle" or go to "02 Saved & yt-dlp" to extract!</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No saved videos in sheet yet. Click "Run Pipeline" or open "Saved &amp; yt-dlp".</td></tr>`;
             return;
         }
         tbody.innerHTML = rows.map(r => {
             const badgeColor = r.repost_status === 'Published'
-                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                : (r.repost_status === 'Ready to Post' ? 'bg-blue-500/20 text-blue-300 border-blue-500/30' : 'bg-amber-500/20 text-amber-300 border-amber-500/30');
+                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                : (r.repost_status === 'Ready to Post' ? 'bg-blue-500/15 text-blue-300 border-blue-500/30' : 'bg-amber-500/15 text-amber-300 border-amber-500/30');
             const mp4File = (r.ready_mp4_path || r.local_mp4_path || '').split(/[\\/]/).pop();
             return `
                 <tr class="hover:bg-dark-700/40 transition">
-                    <td class="py-3 px-4 font-mono font-bold text-slate-300">#${r.id}</td>
-                    <td class="py-3 px-4 font-semibold">${r.platform}</td>
-                    <td class="py-3 px-4 max-w-xs truncate" title="${(r.video_name_hook || '').replace(/"/g, '&quot;')}">${r.video_name_hook}</td>
-                    <td class="py-3 px-4 font-mono text-slate-400">${r.creator_handle}</td>
-                    <td class="py-3 px-4 text-purple-300">${r.music_used}</td>
-                    <td class="py-3 px-4 font-mono text-slate-400 text-[11px]">${mp4File || 'N/A'}</td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] border ${badgeColor}">${r.repost_status}</span></td>
+                    <td class="py-3 px-4 font-mono font-bold text-slate-300">#${escapeHtml(r.id)}</td>
+                    <td class="py-3 px-4 font-semibold">${escapeHtml(r.platform)}</td>
+                    <td class="py-3 px-4 max-w-xs truncate" title="${escapeHtml(r.video_name_hook || '')}">${escapeHtml(r.video_name_hook)}</td>
+                    <td class="py-3 px-4 font-mono text-slate-400">${escapeHtml(r.creator_handle)}</td>
+                    <td class="py-3 px-4 text-slate-300">${escapeHtml(r.music_used)}</td>
+                    <td class="py-3 px-4 font-mono text-slate-400 text-[11px]">${escapeHtml(mp4File || 'N/A')}</td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[11px] border ${badgeColor}">${escapeHtml(r.repost_status)}</span></td>
                     <td class="py-3 px-4 space-x-1.5">
-                        <button onclick="quickMixRow(${r.id})" class="bg-purple-600/30 hover:bg-purple-600 text-purple-200 px-2.5 py-1 rounded-lg text-[11px] transition">Mix MP3</button>
-                        <button onclick="quickPublishRow(${r.id}, '${r.platform}')" class="bg-emerald-600/30 hover:bg-emerald-600 text-emerald-200 px-2.5 py-1 rounded-lg text-[11px] transition">Publish</button>
+                        <button onclick="quickMixRow(${Number(r.id)})" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 px-2.5 py-1 rounded text-[11px] transition">Mix MP3</button>
+                        <button onclick="quickPublishRow(${Number(r.id)}, '${escapeHtml(r.platform)}')" class="bg-blue-600/20 hover:bg-blue-600 text-blue-200 hover:text-white px-2.5 py-1 rounded text-[11px] transition">Publish</button>
                     </td>
                 </tr>
             `;
@@ -186,7 +395,7 @@ async function quickPublishRow(videoId, platform) {
         body: JSON.stringify({ platform, video_id: videoId })
     });
     const data = await res.json();
-    showBanner(`${platform} Publish Complete! Posted URL: ${data.posted_url || data.message}`);
+    showBanner(`${platform} Publish Complete. Posted URL: ${data.posted_url || data.message}`);
     loadSheetRows();
 }
 
@@ -200,19 +409,19 @@ async function extractSingleUrl() {
         body: JSON.stringify({ url, platform })
     });
     const data = await res.json();
-    showBanner(`Extracted & Downloaded! Added Row #${data.record?.id || ''} to saved_videos_log.xlsx.`);
+    showBanner(`Extracted and added Row #${data.record?.id || ''} to saved_videos_log.xlsx.`);
     switchTab('sheet');
 }
 
 async function scrapeSavedCollection(platform) {
-    showBanner(`Running 02_saved_extractor.py for ${platform}...`);
+    showBanner(`Running Saved Extractor for ${platform}...`);
     const res = await fetch('/api/extract', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ platform, max_items: 3 })
     });
     const data = await res.json();
-    showBanner(`Processed ${data.processed_count || 0} saved videos into saved_videos_log.xlsx!`);
+    showBanner(`Processed ${data.processed_count || 0} saved videos into saved_videos_log.xlsx.`);
     switchTab('sheet');
 }
 
@@ -253,14 +462,14 @@ async function runScenarioC() {
         body: JSON.stringify({ scenario: 'c', video_id: videoId, native_song: song })
     });
     const data = await res.json();
-    showBanner(`Flagged Row #${videoId} with ${data.music_used}!`);
+    showBanner(`Flagged Row #${videoId} with ${data.music_used}.`);
     loadSheetRows();
 }
 
 async function draftMetaCaption() {
     const topic = document.getElementById('pub-topic').value;
     const platform = document.getElementById('pub-platform').value;
-    showBanner(`Drafting 82-Rule Humanized ${platform} caption...`);
+    showBanner(`Drafting humanized ${platform} caption...`);
     const res = await fetch('/api/caption/draft', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -282,7 +491,7 @@ async function publishReel(platform) {
     });
     const data = await res.json();
     document.getElementById('pub-execution-log').textContent = JSON.stringify(data, null, 2);
-    showBanner(`${platform} Reel Published! Sheet updated.`);
+    showBanner(`${platform} publish complete. Sheet updated.`);
     loadSystemStatus();
 }
 
@@ -291,7 +500,7 @@ async function runCommentEngine(mode) {
     const author = document.getElementById('com-author').value;
     const commentText = document.getElementById('com-incoming').value;
     const hashtag = document.getElementById('com-hashtag').value;
-    showBanner(`Running Phase 5 Comment Engine (${mode}) on ${platform}...`);
+    showBanner(`Running Comment Engine (${mode}) on ${platform}...`);
     await fetch('/api/comments/run', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -303,7 +512,7 @@ async function runCommentEngine(mode) {
             hashtag_or_topic: hashtag
         })
     });
-    showBanner(`Comment action completed with 50-90ms human typing simulation!`);
+    showBanner('Comment action completed with 50-90ms keystroke pacing.');
     loadCommentsLog();
     loadSystemStatus();
 }
@@ -318,13 +527,13 @@ async function loadCommentsLog() {
         return;
     }
     container.innerHTML = list.map(c => `
-        <div class="bg-dark-900 border border-dark-700 p-3.5 rounded-xl flex flex-col gap-1">
+        <div class="bg-dark-900 border border-dark-700 p-3.5 rounded-lg flex flex-col gap-1">
             <div class="flex items-center justify-between">
-                <span class="font-semibold text-cyan-300">[${c.platform} // ${c.mode}] ${c.author_name || ''}</span>
-                <span class="text-[11px] text-slate-500 font-mono">${c.created_at}</span>
+                <span class="font-semibold text-slate-200">[${escapeHtml(c.platform)} // ${escapeHtml(c.mode)}] ${escapeHtml(c.author_name || '')}</span>
+                <span class="text-[11px] text-slate-500 font-mono">${escapeHtml(c.created_at)}</span>
             </div>
-            ${c.comment_text ? `<div class="text-slate-400">Incoming: "${c.comment_text}"</div>` : ''}
-            <div class="text-emerald-300 font-medium">Agent Typed: "${c.reply_text}"</div>
+            ${c.comment_text ? `<div class="text-slate-400">Incoming: "${escapeHtml(c.comment_text)}"</div>` : ''}
+            <div class="text-emerald-300 font-medium">Agent Typed: "${escapeHtml(c.reply_text)}"</div>
         </div>
     `).join('');
 }
@@ -334,14 +543,14 @@ async function loadBrainData() {
     const data = await res.json();
     const grid = document.getElementById('brain-receipts-grid');
     grid.innerHTML = (data.story_bank || []).map(s => `
-        <div class="bg-dark-800 border border-dark-700 p-4 rounded-2xl space-y-1.5">
+        <div class="bg-dark-800 border border-dark-700 p-4 rounded-xl space-y-1.5">
             <div class="flex items-center justify-between">
-                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-mono">${s.category}</span>
-                <span class="text-xs text-slate-400 font-mono">${s.year_or_date}</span>
+                <span class="text-xs bg-dark-700 border border-dark-600 text-slate-200 px-2 py-0.5 rounded font-mono">${escapeHtml(s.category)}</span>
+                <span class="text-xs text-slate-400 font-mono">${escapeHtml(s.year_or_date)}</span>
             </div>
-            <h4 class="font-bold text-sm text-white">${s.title}</h4>
-            <p class="text-xs text-slate-300">${s.detail}</p>
-            <div class="text-xs text-amber-300 font-mono pt-1">Receipt: ${s.metrics_receipts}</div>
+            <h4 class="font-bold text-sm text-white">${escapeHtml(s.title)}</h4>
+            <p class="text-xs text-slate-300">${escapeHtml(s.detail)}</p>
+            <div class="text-xs text-slate-400 font-mono pt-1">Receipt [RECEIPT:${escapeHtml(s.id)}]: ${escapeHtml(s.metrics_receipts)}</div>
         </div>
     `).join('');
 }
@@ -367,10 +576,10 @@ async function savePlatformCookies() {
 }
 
 async function runFullAutoCycle() {
-    showBanner('Running Full Autonomous Cycle (02 Extract -> 03 FFmpeg Mix -> 04 IG Publish & Reply -> 05 FB Publish & Reply)...');
+    showBanner('Running full local pipeline (Extract -> FFmpeg Mix -> Publish & Reply)...');
     const res = await fetch('/api/auto-cycle', { method: 'POST' });
     const data = await res.json();
-    showBanner(`Autonomous Cycle Complete! Extracted: ${data.step_1_saved_extraction?.processed_count}, Mixed: ${data.step_2_media_music_mixer?.mixed_count}, Published IG & FB Reels!`);
+    showBanner(`Pipeline complete. Extracted: ${data.step_1_saved_extraction?.processed_count}, Mixed: ${data.step_2_media_music_mixer?.mixed_count}.`);
     loadSheetRows();
 }
 

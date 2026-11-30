@@ -1,9 +1,9 @@
 @echo off
-title Meta Nexus Agent - Zero-API FB & IG Autonomous Studio Launcher
+title Meta Nexus Agent - Multi-Platform Social Media Agent (v2.0)
 cls
 
 echo ===================================================================
-echo   META NEXUS AGENT: ZERO-API FACEBOOK ^& INSTAGRAM STUDIO LAUNCHER
+echo   META NEXUS AGENT: MULTI-PLATFORM SOCIAL MEDIA AGENT (v2.0)
 echo ===================================================================
 echo.
 

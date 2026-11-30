@@ -58,7 +58,7 @@ class InstagramPublisherCommenter:
         Publishes a Reel/Post to Instagram via the browser UI (or verifies pipeline in dry_run/unauthenticated mode)
         and updates saved_videos_log.xlsx.
         """
-        if not self.guardrails.can_publish_reel("Instagram"):
+        if not dry_run and not self.guardrails.can_publish_reel("Instagram"):
             usage = self.guardrails.get_daily_usage("Instagram")
             return {
                 "status": "rate_limited",
@@ -163,14 +163,18 @@ class InstagramPublisherCommenter:
                 logger.warning(f"Instagram browser UI automation note: {e}")
 
         # Sync Master Sheet & Rate Limits
-        if video_id:
+        if video_id and not dry_run:
             self.sheet.update_status_by_id(
                 video_id=video_id,
                 repost_status="Published",
                 posted_url=posted_url,
                 ai_caption=caption
             )
-        usage = self.guardrails.record_action("Instagram", "publish", detail=os.path.basename(media_path))
+        usage = (
+            self.guardrails.get_daily_usage("Instagram")
+            if dry_run
+            else self.guardrails.record_action("Instagram", "publish", detail=os.path.basename(media_path))
+        )
 
         return {
             "status": "success",

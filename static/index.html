@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meta Nexus Agent - Zero-API FB & IG Autonomous Studio</title>
+    <title>Meta Nexus Agent — Multi-Platform Social Media Studio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -11,7 +11,7 @@
             theme: {
                 extend: {
                     colors: {
-                        dark: { 900: '#090d16', 800: '#111827', 700: '#1e293b', 600: '#334155' }
+                        dark: { 900: '#0b0f17', 800: '#111622', 700: '#182030', 600: '#263042' }
                     }
                 }
             }
@@ -20,41 +20,41 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #111827; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #111622; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #263042; border-radius: 4px; }
     </style>
 </head>
 <body class="bg-dark-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col custom-scrollbar">
 
     <!-- Top Header -->
-    <header class="border-b border-dark-700 bg-dark-800/90 backdrop-blur sticky top-0 z-50 px-6 py-3.5 flex items-center justify-between">
+    <header class="border-b border-dark-700 bg-dark-800 sticky top-0 z-50 px-6 py-3 flex items-center justify-between">
         <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-600 via-purple-600 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/20">
-                <i data-lucide="clapperboard" class="w-5 h-5 text-white"></i>
+            <div class="w-9 h-9 rounded-lg bg-dark-700 border border-dark-600 flex items-center justify-center">
+                <i data-lucide="terminal" class="w-4 h-4 text-slate-200"></i>
             </div>
             <div>
-                <h1 class="font-bold text-lg tracking-tight flex items-center gap-2">
+                <h1 class="font-semibold text-base tracking-tight flex items-center gap-2 text-slate-100">
                     Meta Nexus Agent
-                    <span class="text-xs bg-pink-500/20 text-pink-300 px-2.5 py-0.5 rounded-full font-mono border border-pink-500/30">ZERO-API FB & IG STUDIO</span>
+                    <span class="text-[11px] bg-dark-700 text-slate-300 px-2 py-0.5 rounded font-mono border border-dark-600">MULTI-PLATFORM v2.0</span>
                 </h1>
-                <p class="text-xs text-slate-400">Playwright Persistent Context + yt-dlp + FFmpeg + Local Ollama + 82-Rule Humanizer</p>
+                <p class="text-xs text-slate-400">YouTube · Instagram · Facebook · X · TikTok · LinkedIn · Reddit · GitHub</p>
             </div>
         </div>
 
         <div class="flex items-center space-x-3">
-            <div class="hidden md:flex items-center space-x-2 text-xs bg-dark-700/90 px-3 py-1.5 rounded-lg border border-dark-600">
+            <div class="hidden md:flex items-center space-x-2 text-xs bg-dark-700 px-3 py-1.5 rounded-lg border border-dark-600">
                 <span id="ig-auth-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                 <span>IG: <strong id="ig-auth-label" class="font-mono">Ready</strong></span>
                 <span class="text-slate-600">|</span>
                 <span id="fb-auth-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                 <span>FB: <strong id="fb-auth-label" class="font-mono">Ready</strong></span>
             </div>
-            <div class="hidden lg:flex items-center space-x-2 text-xs bg-dark-700/90 px-3 py-1.5 rounded-lg border border-dark-600">
-                <i data-lucide="cpu" class="w-3.5 h-3.5 text-emerald-400"></i>
-                <span>LLM: <strong id="active-llm-badge" class="text-emerald-300 font-mono">ollama/qwen2.5</strong></span>
+            <div class="hidden lg:flex items-center space-x-2 text-xs bg-dark-700 px-3 py-1.5 rounded-lg border border-dark-600">
+                <i data-lucide="cpu" class="w-3.5 h-3.5 text-slate-300"></i>
+                <span>LLM: <strong id="active-llm-badge" class="text-slate-200 font-mono">ollama/qwen2.5</strong></span>
             </div>
-            <button onclick="runFullAutoCycle()" class="text-xs bg-gradient-to-r from-pink-600 to-blue-600 hover:from-pink-500 hover:to-blue-500 text-white font-semibold px-4 py-2 rounded-xl shadow flex items-center gap-1.5 transition">
-                <i data-lucide="zap" class="w-3.5 h-3.5"></i> Run Full Autonomous Cycle
+            <button onclick="runFullAutoCycle()" class="text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i> Run Pipeline
             </button>
         </div>
     </header>
@@ -62,44 +62,67 @@
     <!-- Main Layout -->
     <div class="flex-1 flex overflow-hidden">
         <!-- Sidebar -->
-        <aside class="w-64 border-r border-dark-700 bg-dark-800/50 p-4 flex flex-col justify-between shrink-0">
-            <nav class="space-y-1.5">
-                <button onclick="switchTab('sheet')" id="tab-btn-sheet" class="sidebar-btn flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-100 bg-dark-700 border border-dark-600">
-                    <i data-lucide="table" class="w-4 h-4 text-emerald-400"></i> Master Sheet (.xlsx)
-                </button>
-                <button onclick="switchTab('extractor')" id="tab-btn-extractor" class="sidebar-btn flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/50">
-                    <i data-lucide="download-cloud" class="w-4 h-4 text-pink-400"></i> 02 Saved & yt-dlp
-                </button>
-                <button onclick="switchTab('mixer')" id="tab-btn-mixer" class="sidebar-btn flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/50">
-                    <i data-lucide="music" class="w-4 h-4 text-purple-400"></i> 03 FFmpeg Music Studio
-                </button>
-                <button onclick="switchTab('publisher')" id="tab-btn-publisher" class="sidebar-btn flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/50">
-                    <i data-lucide="send" class="w-4 h-4 text-blue-400"></i> 04/05 IG & FB Publisher
-                </button>
-                <button onclick="switchTab('comments')" id="tab-btn-comments" class="sidebar-btn flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/50">
-                    <i data-lucide="message-circle" class="w-4 h-4 text-cyan-400"></i> Phase 5 AI Commenter
-                </button>
-                <button onclick="switchTab('brain')" id="tab-btn-brain" class="sidebar-btn flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/50">
-                    <i data-lucide="brain" class="w-4 h-4 text-amber-400"></i> Cognitive Brain & Rules
-                </button>
-                <button onclick="switchTab('login')" id="tab-btn-login" class="sidebar-btn flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/50">
-                    <i data-lucide="key-round" class="w-4 h-4 text-rose-400"></i> 01 Login & Guardrails
-                </button>
-                <button onclick="switchTab('seo')" id="tab-btn-seo" class="sidebar-btn flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/50">
-                    <i data-lucide="github" class="w-4 h-4 text-orange-400"></i> GitHub SEO Agent
-                </button>
+        <aside class="w-64 border-r border-dark-700 bg-dark-800 p-4 flex flex-col justify-between shrink-0 overflow-y-auto custom-scrollbar">
+            <nav class="space-y-4">
+                <div>
+                    <div class="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Multi-Platform v2</div>
+                    <div class="space-y-1">
+                        <button onclick="switchTab('skills')" id="tab-btn-skills" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="book-open" class="w-4 h-4"></i> Skills Library
+                        </button>
+                        <button onclick="switchTab('youtube')" id="tab-btn-youtube" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="video" class="w-4 h-4"></i> YouTube Linter
+                        </button>
+                        <button onclick="switchTab('scrubber')" id="tab-btn-scrubber" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i> Text Gate &amp; Triage
+                        </button>
+                        <button onclick="switchTab('approvals')" id="tab-btn-approvals" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="lock" class="w-4 h-4"></i> Security &amp; Protocol
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Capture &amp; Publishing</div>
+                    <div class="space-y-1">
+                        <button onclick="switchTab('sheet')" id="tab-btn-sheet" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-100 bg-dark-700 border border-dark-600">
+                            <i data-lucide="table" class="w-4 h-4"></i> Master Sheet (.xlsx)
+                        </button>
+                        <button onclick="switchTab('extractor')" id="tab-btn-extractor" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="download" class="w-4 h-4"></i> Saved &amp; yt-dlp
+                        </button>
+                        <button onclick="switchTab('mixer')" id="tab-btn-mixer" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="music" class="w-4 h-4"></i> FFmpeg Studio
+                        </button>
+                        <button onclick="switchTab('publisher')" id="tab-btn-publisher" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="send" class="w-4 h-4"></i> Publisher
+                        </button>
+                        <button onclick="switchTab('comments')" id="tab-btn-comments" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="message-square" class="w-4 h-4"></i> Commenter
+                        </button>
+                        <button onclick="switchTab('brain')" id="tab-btn-brain" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="database" class="w-4 h-4"></i> Story Bank &amp; Voice
+                        </button>
+                        <button onclick="switchTab('login')" id="tab-btn-login" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="key-round" class="w-4 h-4"></i> Login &amp; Guardrails
+                        </button>
+                        <button onclick="switchTab('seo')" id="tab-btn-seo" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="github" class="w-4 h-4"></i> GitHub SEO
+                        </button>
+                    </div>
+                </div>
             </nav>
 
-            <!-- Phase 6 Anti-Ban Guardrail Card -->
-            <div class="bg-dark-800/90 p-3.5 rounded-2xl border border-dark-600 space-y-2">
+            <!-- Guardrails Card -->
+            <div class="bg-dark-900 p-3.5 rounded-xl border border-dark-700 space-y-2 mt-4">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Anti-Ban Guardrails</span>
-                    <span class="text-xs text-emerald-400 font-mono">ACTIVE</span>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Rate Limits</span>
+                    <span class="text-[11px] text-emerald-400 font-mono">ACTIVE</span>
                 </div>
                 <div class="text-xs text-slate-300 space-y-1">
-                    <div class="flex justify-between"><span>Reels Today:</span> <strong id="stat-reels-cap" class="text-blue-300">0 / 5</strong></div>
-                    <div class="flex justify-between"><span>Comments Session:</span> <strong id="stat-comments-cap" class="text-cyan-300">0 / 20</strong></div>
-                    <div class="flex justify-between"><span>Human Jitter:</span> <span class="font-mono text-slate-400">3.5s - 9.2s</span></div>
+                    <div class="flex justify-between"><span>Posts Today:</span> <strong id="stat-reels-cap" class="text-slate-200 font-mono">0 / 5</strong></div>
+                    <div class="flex justify-between"><span>Replies Session:</span> <strong id="stat-comments-cap" class="text-slate-200 font-mono">0 / 20</strong></div>
+                    <div class="flex justify-between"><span>Jitter Window:</span> <span class="font-mono text-slate-400">3.5s - 9.2s</span></div>
                     <div class="flex justify-between"><span>Typing Delay:</span> <span class="font-mono text-slate-400">50 - 90ms</span></div>
                 </div>
             </div>
@@ -108,24 +131,219 @@
         <!-- Main Content -->
         <main class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
 
-            <!-- Toast / Status Banner -->
-            <div id="status-banner" class="hidden bg-dark-800 border border-blue-500/40 text-slate-200 px-4 py-3 rounded-xl text-sm flex items-center justify-between">
+            <!-- Status Banner -->
+            <div id="status-banner" class="hidden bg-dark-800 border border-dark-600 text-slate-200 px-4 py-3 rounded-xl text-sm flex items-center justify-between">
                 <span id="status-banner-text">Ready.</span>
                 <button onclick="document.getElementById('status-banner').classList.add('hidden')" class="text-xs text-slate-400 hover:text-white">Dismiss</button>
+            </div>
+
+            <!-- TAB: SKILLS LIBRARY -->
+            <div id="tab-skills" class="tab-pane hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-semibold tracking-tight">Verified Marketing Skills Library</h2>
+                        <p class="text-sm text-slate-400">Markdown-only skills verified by SHA-256 manifest, Unicode/injection checks, and voice.md + Story Bank precedence.</p>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span id="skills-manifest-badge" class="text-xs font-mono bg-dark-800 border border-dark-600 px-3 py-2 rounded-lg text-slate-300">Checking manifest...</span>
+                        <button onclick="verifySkillsManifest()" class="text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3.5 py-2 rounded-lg transition">
+                            Verify SHA-256 Manifest
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <select id="skills-source-filter" onchange="loadMarketingSkills()" class="bg-dark-800 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-200">
+                        <option value="">All Sources (39)</option>
+                        <option value="corey">Corey Marketing (18)</option>
+                        <option value="kostja">Kostja Platforms &amp; Ads (12)</option>
+                        <option value="local">Local Instagram (9)</option>
+                    </select>
+                    <input id="skills-search-input" type="text" oninput="loadMarketingSkills()" placeholder="Filter by slug, platform, or topic (e.g. youtube, copywriting, linkedin)..." class="flex-1 min-w-[240px] bg-dark-800 border border-dark-600 rounded-lg px-3.5 py-2 text-xs text-slate-100">
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div id="skills-list-box" class="lg:col-span-5 bg-dark-800 border border-dark-700 rounded-xl p-3 space-y-2 max-h-[540px] overflow-y-auto custom-scrollbar text-xs">
+                        <div class="text-slate-500 p-4">Open Skills Library to load verified skills...</div>
+                    </div>
+                    <div class="lg:col-span-7 bg-dark-800 border border-dark-700 rounded-xl p-4 flex flex-col space-y-3">
+                        <div class="flex items-center justify-between border-b border-dark-700 pb-2.5">
+                            <div>
+                                <h3 id="skill-detail-title" class="text-sm font-semibold text-slate-100">Select a skill to inspect</h3>
+                                <p id="skill-detail-meta" class="text-[11px] font-mono text-slate-400">Includes [VOICE_AND_RECEIPT_PRECEDENCE] grounding</p>
+                            </div>
+                        </div>
+                        <pre id="skill-detail-content" class="bg-dark-900 border border-dark-700 rounded-lg p-3.5 text-xs text-slate-300 font-mono whitespace-pre-wrap h-[460px] overflow-y-auto custom-scrollbar">Select a skill on the left to load its grounded SKILL.md and references.</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: YOUTUBE LINTER -->
+            <div id="tab-youtube" class="tab-pane hidden space-y-5">
+                <div>
+                    <h2 class="text-xl font-semibold tracking-tight">YouTube Pre-Publish Linter</h2>
+                    <p class="text-sm text-slate-400">Checks titles, thumbnails, first-20-second hooks, and chapter cadence against deterministic lint rules before upload.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-3.5">
+                        <div>
+                            <label class="text-xs text-slate-400 block mb-1">Video Title (&lt;= 60 chars, single primary topic)</label>
+                            <input id="yt-title" type="text" value="How we cut webhook latency from 1.2s to 420ms" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Thumbnail Overlay Text (&lt;= 4 words)</label>
+                                <input id="yt-thumb" type="text" value="1.2s to 420ms" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Video Duration (seconds)</label>
+                                <input id="yt-duration" type="number" value="600" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400 block mb-1">First-20-Second Hook Transcript</label>
+                            <textarea id="yt-hook" rows="3" class="w-full bg-dark-900 border border-dark-600 rounded-lg p-3 text-xs text-slate-200 font-mono">Every webhook retry queue backs up at 1.2 seconds. Here is the exact Rust + SQLite queue layout that dropped p95 latency to 420ms in production.</textarea>
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400 block mb-1">Chapters (optional, one per line starting at 0:00)</label>
+                            <textarea id="yt-chapters" rows="4" class="w-full bg-dark-900 border border-dark-600 rounded-lg p-3 text-xs text-slate-200 font-mono">0:00 Latency bottleneck baseline
+1:45 Two-plane queue architecture
+4:20 Benchmarks and failure recovery</textarea>
+                        </div>
+                        <button onclick="runYoutubeLint()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-xs transition">
+                            Run YouTube Package Linter
+                        </button>
+                    </div>
+
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl flex flex-col space-y-3">
+                        <h3 class="font-semibold text-sm">Linter Result</h3>
+                        <pre id="yt-lint-output" class="bg-dark-900 border border-dark-700 rounded-lg p-4 text-xs text-slate-300 font-mono whitespace-pre-wrap flex-1 min-h-[320px] overflow-y-auto custom-scrollbar">Run the linter to inspect hook, title/thumbnail, and chapter diagnostics.</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: TEXT GATE & TRIAGE -->
+            <div id="tab-scrubber" class="tab-pane hidden space-y-5">
+                <div>
+                    <h2 class="text-xl font-semibold tracking-tight">82-Rule Text Gate &amp; Quarantined Inbound Triage</h2>
+                    <p class="text-sm text-slate-400">Strips AI clichés and unverified claims before publish, and quarantines untrusted inbound DMs or comments for prompt injections.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-3.5">
+                        <h3 class="font-semibold text-sm">82-Rule 4-Pass Text Gate</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Target Platform</label>
+                                <select id="scrub-platform" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100">
+                                    <option value="x">X (Twitter)</option>
+                                    <option value="instagram">Instagram</option>
+                                    <option value="linkedin">LinkedIn</option>
+                                    <option value="youtube">YouTube</option>
+                                    <option value="tiktok">TikTok</option>
+                                    <option value="reddit">Reddit</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Valid Story Receipts (comma-separated)</label>
+                                <input id="scrub-receipts" type="text" value="1,2,3" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100 font-mono">
+                            </div>
+                        </div>
+                        <textarea id="scrub-input" rows="5" class="w-full bg-dark-900 border border-dark-600 rounded-lg p-3 text-xs text-slate-200 font-mono">In today's fast-paced digital landscape, our platform delivers seamless growth [RECEIPT:1].</textarea>
+                        <button onclick="runV2Scrubber()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-xs transition">
+                            Run 82-Rule Scrubber
+                        </button>
+                        <pre id="scrub-output" class="bg-dark-900 border border-dark-700 rounded-lg p-3 text-xs text-slate-300 font-mono whitespace-pre-wrap h-40 overflow-y-auto custom-scrollbar">Waiting for input...</pre>
+                    </div>
+
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-3.5">
+                        <h3 class="font-semibold text-sm">Quarantined Inbound Triage</h3>
+                        <div>
+                            <label class="text-xs text-slate-400 block mb-1">Source Platform</label>
+                            <select id="triage-platform" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100">
+                                <option value="instagram">Instagram</option>
+                                <option value="x">X</option>
+                                <option value="youtube">YouTube</option>
+                                <option value="linkedin">LinkedIn</option>
+                                <option value="reddit">Reddit</option>
+                            </select>
+                        </div>
+                        <textarea id="triage-input" rows="5" class="w-full bg-dark-900 border border-dark-600 rounded-lg p-3 text-xs text-slate-200 font-mono">Hey, how did you export cookies cleanly without Windows Chrome locking sqlite?</textarea>
+                        <button onclick="runInboundTriage()" class="w-full bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-100 font-medium py-2.5 rounded-lg text-xs transition">
+                            Classify Inbound Message
+                        </button>
+                        <pre id="triage-output" class="bg-dark-900 border border-dark-700 rounded-lg p-3 text-xs text-slate-300 font-mono whitespace-pre-wrap h-40 overflow-y-auto custom-scrollbar">Run triage to inspect classification and injection flags.</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: SECURITY & PROTOCOL -->
+            <div id="tab-approvals" class="tab-pane hidden space-y-5">
+                <div>
+                    <h2 class="text-xl font-semibold tracking-tight">Security Policy, Approvals &amp; Protocol Endpoints</h2>
+                    <p class="text-sm text-slate-400">Issue HMAC-SHA256 Tier-3 approval tokens via Progent Policy Gate and inspect live MCP 2026-07-28 and A2A v1.0 metadata.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-3.5">
+                        <h3 class="font-semibold text-sm">Issue Progent Tier-3 Approval Token</h3>
+                        <div>
+                            <label class="text-xs text-slate-400 block mb-1">Approver Key (X-Nexus-Approver-Key)</label>
+                            <input id="approval-key" type="password" placeholder="Set NEXUS_APPROVER_KEY or active runtime key" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Tool Name</label>
+                                <select id="approval-tool" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100">
+                                    <option value="publish_post">publish_post</option>
+                                    <option value="upload_video">upload_video</option>
+                                    <option value="reply_comment">reply_comment</option>
+                                    <option value="send_warm_dm">send_warm_dm</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Platform</label>
+                                <input id="approval-platform" type="text" value="x" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400 block mb-1">Arguments JSON</label>
+                            <textarea id="approval-args" rows="3" class="w-full bg-dark-900 border border-dark-600 rounded-lg p-3 text-xs text-slate-200 font-mono">{"platform": "x", "text": "Shipped local SQLite receipt check [RECEIPT:1]."}</textarea>
+                        </div>
+                        <button onclick="issueApprovalToken()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-xs transition">
+                            Issue HMAC Approval Token
+                        </button>
+                        <pre id="approval-output" class="bg-dark-900 border border-dark-700 rounded-lg p-3 text-xs text-slate-300 font-mono whitespace-pre-wrap h-32 overflow-y-auto custom-scrollbar">Ready.</pre>
+                    </div>
+
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-semibold text-sm">A2A v1.0 Agent Card &amp; MCP 2026-07-28</h3>
+                            <button onclick="loadA2ACard()" class="text-xs bg-dark-700 hover:bg-dark-600 border border-dark-600 px-3 py-1 rounded-lg">Refresh</button>
+                        </div>
+                        <div class="text-xs font-mono text-slate-400 space-y-1 bg-dark-900 border border-dark-700 rounded-lg p-3">
+                            <div>MCP Endpoint: <span class="text-slate-200">POST /mcp/2026-07-28</span></div>
+                            <div>A2A Agent Card: <span class="text-slate-200">GET /.well-known/agent.json</span></div>
+                            <div>Skills Registry: <span class="text-slate-200">GET /api/v2/skills</span></div>
+                        </div>
+                        <pre id="a2a-card-output" class="bg-dark-900 border border-dark-700 rounded-lg p-3 text-xs text-slate-300 font-mono whitespace-pre-wrap h-64 overflow-y-auto custom-scrollbar">Loading agent card...</pre>
+                    </div>
+                </div>
             </div>
 
             <!-- TAB 1: MASTER SHEET (saved_videos_log.xlsx) -->
             <div id="tab-sheet" class="tab-pane space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold tracking-tight">Automated Master Sheet (`saved_videos_log.xlsx`)</h2>
-                        <p class="text-sm text-slate-400">Bidirectionally synced with SQLite & Excel (`ID | Platform | Video Name / Hook | Full Caption | Creator | URL | Local MP4 | Music | Status | Posted URL`)</p>
+                        <h2 class="text-xl font-semibold tracking-tight">Master Sheet (saved_videos_log.xlsx)</h2>
+                        <p class="text-sm text-slate-400">Synced with SQLite and Excel (ID | Platform | Video Name / Hook | Full Caption | Creator | URL | Local MP4 | Music | Status | Posted URL)</p>
                     </div>
                     <div class="flex items-center gap-2.5">
-                        <a href="/api/sheet/download" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
+                        <a href="/api/sheet/download" class="text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3.5 py-2 rounded-lg flex items-center gap-2 transition">
                             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Download saved_videos_log.xlsx
                         </a>
-                        <button onclick="loadSheetRows()" class="text-xs bg-dark-700 hover:bg-dark-600 border border-dark-600 px-3.5 py-2.5 rounded-xl flex items-center gap-1.5">
+                        <button onclick="loadSheetRows()" class="text-xs bg-dark-700 hover:bg-dark-600 border border-dark-600 px-3.5 py-2 rounded-lg flex items-center gap-1.5">
                             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
                         </button>
                     </div>
@@ -133,30 +351,30 @@
 
                 <!-- Summary Metric Cards -->
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                    <div class="bg-dark-800 border border-dark-700 p-4 rounded-2xl">
+                    <div class="bg-dark-800 border border-dark-700 p-4 rounded-xl">
                         <span class="text-xs text-slate-400 uppercase">Total Saved Videos</span>
                         <h3 id="card-total-videos" class="text-2xl font-bold mt-1">0</h3>
                     </div>
-                    <div class="bg-dark-800 border border-dark-700 p-4 rounded-2xl">
+                    <div class="bg-dark-800 border border-dark-700 p-4 rounded-xl">
                         <span class="text-xs text-slate-400 uppercase">Downloaded (Raw .mp4)</span>
-                        <h3 id="card-downloaded-videos" class="text-2xl font-bold text-amber-400 mt-1">0</h3>
+                        <h3 id="card-downloaded-videos" class="text-2xl font-bold text-slate-200 mt-1">0</h3>
                     </div>
-                    <div class="bg-dark-800 border border-dark-700 p-4 rounded-2xl">
-                        <span class="text-xs text-slate-400 uppercase">Ready to Post (FFmpeg Mixed)</span>
+                    <div class="bg-dark-800 border border-dark-700 p-4 rounded-xl">
+                        <span class="text-xs text-slate-400 uppercase">Ready to Post (FFmpeg)</span>
                         <h3 id="card-ready-videos" class="text-2xl font-bold text-blue-400 mt-1">0</h3>
                     </div>
-                    <div class="bg-dark-800 border border-dark-700 p-4 rounded-2xl">
-                        <span class="text-xs text-slate-400 uppercase">Published (IG & FB)</span>
+                    <div class="bg-dark-800 border border-dark-700 p-4 rounded-xl">
+                        <span class="text-xs text-slate-400 uppercase">Published</span>
                         <h3 id="card-published-videos" class="text-2xl font-bold text-emerald-400 mt-1">0</h3>
                     </div>
                 </div>
 
                 <!-- Master Table -->
-                <div class="bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden">
+                <div class="bg-dark-800 border border-dark-700 rounded-xl overflow-hidden">
                     <div class="overflow-x-auto custom-scrollbar">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
-                                <tr class="bg-dark-700/80 text-slate-300 uppercase border-b border-dark-600">
+                                <tr class="bg-dark-700 text-slate-300 uppercase border-b border-dark-600">
                                     <th class="py-3 px-4">ID</th>
                                     <th class="py-3 px-4">Platform</th>
                                     <th class="py-3 px-4">Video Name / Hook</th>
@@ -178,50 +396,44 @@
             <!-- TAB 2: 02 SAVED EXTRACTOR & YT-DLP -->
             <div id="tab-extractor" class="tab-pane hidden space-y-6">
                 <div>
-                    <h2 class="text-2xl font-bold">Phase 2: Saved Video Scraper & `yt-dlp` Downloader (`02_saved_extractor.py`)</h2>
-                    <p class="text-sm text-slate-400">Scrapes `instagram.com/<user>/saved/all-posts/` & `facebook.com/saved` or downloads any Reel URL directly with `yt-dlp` using `chrome_profile` cookies.</p>
+                    <h2 class="text-xl font-semibold">Saved Video Scraper &amp; yt-dlp Downloader</h2>
+                    <p class="text-sm text-slate-400">Scrapes saved posts or downloads video URLs with yt-dlp using local browser cookies.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Direct URL yt-dlp Card -->
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <h3 class="font-semibold text-base flex items-center gap-2">
-                            <i data-lucide="link" class="w-4 h-4 text-pink-400"></i> Extract Single Reel / Video URL via `yt-dlp`
-                        </h3>
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <h3 class="font-semibold text-base">Extract Single Reel / Video URL via yt-dlp</h3>
                         <div>
-                            <label class="text-xs text-slate-400 block mb-1">Instagram or Facebook Reel/Video URL</label>
-                            <input id="extract-url-input" type="text" placeholder="https://www.instagram.com/reel/... or https://www.facebook.com/reel/..." class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                            <label class="text-xs text-slate-400 block mb-1">Video URL</label>
+                            <input id="extract-url-input" type="text" placeholder="https://www.instagram.com/reel/... or https://www.facebook.com/reel/..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2.5 text-sm text-white">
                         </div>
                         <div>
                             <label class="text-xs text-slate-400 block mb-1">Target Platform</label>
-                            <select id="extract-platform-select" class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                            <select id="extract-platform-select" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2.5 text-sm text-white">
                                 <option value="Instagram">Instagram</option>
                                 <option value="Facebook">Facebook</option>
                             </select>
                         </div>
-                        <button onclick="extractSingleUrl()" class="w-full bg-pink-600 hover:bg-pink-500 text-white font-semibold py-2.5 rounded-xl text-sm transition">
-                            Download `.mp4` + Rewrite Caption + Add to `.xlsx`
+                        <button onclick="extractSingleUrl()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-sm transition">
+                            Download .mp4 + Rewrite Caption + Add to .xlsx
                         </button>
                     </div>
 
-                    <!-- Auto-Scrape Saved Collections Card -->
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <h3 class="font-semibold text-base flex items-center gap-2">
-                            <i data-lucide="bookmark" class="w-4 h-4 text-blue-400"></i> Auto-Scrape Saved Collections (IG + FB)
-                        </h3>
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <h3 class="font-semibold text-base">Scrape Saved Collections</h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
-                            Opens your persistent Chrome profile, scrolls through Instagram Saved (`/saved/all-posts/`) and Facebook Saved (`/saved`) with 3.5s–9.2s human jitter, downloads every Reel via `yt-dlp`, and updates `saved_videos_log.xlsx`.
+                            Opens the persistent Chrome profile, collects saved posts with human-paced delays, downloads media via yt-dlp, and updates saved_videos_log.xlsx.
                         </p>
                         <div class="grid grid-cols-2 gap-3">
-                            <button onclick="scrapeSavedCollection('Instagram')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 font-medium py-2.5 rounded-xl text-xs">
+                            <button onclick="scrapeSavedCollection('Instagram')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 font-medium py-2.5 rounded-lg text-xs">
                                 Scrape Instagram Saved
                             </button>
-                            <button onclick="scrapeSavedCollection('Facebook')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 font-medium py-2.5 rounded-xl text-xs">
+                            <button onclick="scrapeSavedCollection('Facebook')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 font-medium py-2.5 rounded-lg text-xs">
                                 Scrape Facebook Saved
                             </button>
                         </div>
-                        <button onclick="scrapeSavedCollection('both')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 rounded-xl text-sm transition">
-                            Run Full Saved Scraper (IG + FB)
+                        <button onclick="scrapeSavedCollection('both')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-sm transition">
+                            Run Saved Scraper (IG + FB)
                         </button>
                     </div>
                 </div>
@@ -230,61 +442,58 @@
             <!-- TAB 3: 03 FFMPEG MEDIA & MUSIC MIXER -->
             <div id="tab-mixer" class="tab-pane hidden space-y-6">
                 <div>
-                    <h2 class="text-2xl font-bold">Phase 3: Music & Reel Studio (`03_media_music_mixer.py`)</h2>
-                    <p class="text-sm text-slate-400">Scenario A: Video + Local MP3 (20% orig / 85% music) | Scenario B: Static Image + MP3 -> 15s 1080x1920 Reel | Scenario C: Native UI Audio Flag</p>
+                    <h2 class="text-xl font-semibold">FFmpeg Media &amp; Audio Studio</h2>
+                    <p class="text-sm text-slate-400">Scenario A: Video + MP3 (20% orig / 85% music) | Scenario B: Image + MP3 to 15s 1080x1920 Reel | Scenario C: Native UI Audio Flag</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <!-- Scenario A -->
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <span class="text-xs bg-purple-500/20 text-purple-300 px-2.5 py-1 rounded-full font-mono">SCENARIO A</span>
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <span class="text-[11px] bg-dark-700 border border-dark-600 text-slate-300 px-2.5 py-1 rounded font-mono">SCENARIO A</span>
                         <h3 class="font-semibold text-base">Reel + Local MP3 Pre-Mix</h3>
-                        <p class="text-xs text-slate-400">Lowers original video audio to 20% and overlays selected `.mp3` from `music_library/` at 85% volume via FFmpeg.</p>
+                        <p class="text-xs text-slate-400">Lowers original video audio to 20% and mixes the selected .mp3 track from music_library/ at 85% volume.</p>
                         <div>
                             <label class="text-xs text-slate-400 block mb-1">Sheet Video Row ID</label>
-                            <input id="mix-a-video-id" type="number" value="1" class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-sm">
+                            <input id="mix-a-video-id" type="number" value="1" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="text-xs text-slate-400 block mb-1">Select MP3 Track (`music_library/`)</label>
-                            <select id="mix-a-mp3" class="music-select w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-sm"></select>
+                            <label class="text-xs text-slate-400 block mb-1">Select MP3 Track (music_library/)</label>
+                            <select id="mix-a-mp3" class="music-select w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm"></select>
                         </div>
-                        <button onclick="runScenarioA()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-2.5 rounded-xl text-xs transition">
+                        <button onclick="runScenarioA()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-xs transition">
                             Mix Video (20%) + MP3 (85%)
                         </button>
                     </div>
 
-                    <!-- Scenario B -->
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <span class="text-xs bg-pink-500/20 text-pink-300 px-2.5 py-1 rounded-full font-mono">SCENARIO B</span>
-                        <h3 class="font-semibold text-base">Static Image + Music -> 15s Reel</h3>
-                        <p class="text-xs text-slate-400">Loops a 1080x1920 visual card or static `.jpg/.png` into a 15-second 9:16 `.mp4` Reel merged with `.mp3` audio.</p>
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <span class="text-[11px] bg-dark-700 border border-dark-600 text-slate-300 px-2.5 py-1 rounded font-mono">SCENARIO B</span>
+                        <h3 class="font-semibold text-base">Static Image + Music -&gt; 15s Reel</h3>
+                        <p class="text-xs text-slate-400">Renders a 1080x1920 visual card into a 15-second vertical .mp4 merged with local .mp3 audio.</p>
                         <div>
                             <label class="text-xs text-slate-400 block mb-1">9:16 Visual Card Hook Text</label>
-                            <input id="mix-b-hook" type="text" value="We cut order execution latency from 1.2s to 420ms in Sultrix Trade OS." class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-sm">
+                            <input id="mix-b-hook" type="text" value="We cut order execution latency from 1.2s to 420ms." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="text-xs text-slate-400 block mb-1">Select MP3 Track (`music_library/`)</label>
-                            <select id="mix-b-mp3" class="music-select w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-sm"></select>
+                            <label class="text-xs text-slate-400 block mb-1">Select MP3 Track (music_library/)</label>
+                            <select id="mix-b-mp3" class="music-select w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm"></select>
                         </div>
-                        <button onclick="runScenarioB()" class="w-full bg-pink-600 hover:bg-pink-500 text-white font-semibold py-2.5 rounded-xl text-xs transition">
+                        <button onclick="runScenarioB()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-xs transition">
                             Render 15s 1080x1920 Reel (.mp4)
                         </button>
                     </div>
 
-                    <!-- Scenario C -->
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <span class="text-xs bg-blue-500/20 text-blue-300 px-2.5 py-1 rounded-full font-mono">SCENARIO C</span>
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <span class="text-[11px] bg-dark-700 border border-dark-600 text-slate-300 px-2.5 py-1 rounded font-mono">SCENARIO C</span>
                         <h3 class="font-semibold text-base">Native UI Audio Flag</h3>
-                        <p class="text-xs text-slate-400">Flags the row in `saved_videos_log.xlsx` so the Playwright publisher searches & attaches trending music inside IG/FB's native "Add Music" modal.</p>
+                        <p class="text-xs text-slate-400">Flags the row in saved_videos_log.xlsx so the publisher attaches music inside the platform native Add Music dialog.</p>
                         <div>
                             <label class="text-xs text-slate-400 block mb-1">Sheet Video Row ID</label>
-                            <input id="mix-c-video-id" type="number" value="1" class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-sm">
+                            <input id="mix-c-video-id" type="number" value="1" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="text-xs text-slate-400 block mb-1">Native IG/FB Song Search Query</label>
-                            <input id="mix-c-song" type="text" value="Hans Zimmer Time" class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-sm">
+                            <label class="text-xs text-slate-400 block mb-1">Native Song Search Query</label>
+                            <input id="mix-c-song" type="text" value="Hans Zimmer Time" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
                         </div>
-                        <button onclick="runScenarioC()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 rounded-xl text-xs transition">
+                        <button onclick="runScenarioC()" class="w-full bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-100 font-medium py-2.5 rounded-lg text-xs transition">
                             Flag Row with Native UI Audio
                         </button>
                     </div>
@@ -294,135 +503,133 @@
             <!-- TAB 4: 04 & 05 IG & FB PUBLISHER -->
             <div id="tab-publisher" class="tab-pane hidden space-y-6">
                 <div>
-                    <h2 class="text-2xl font-bold">Phase 4: Instagram & Facebook UI Publisher (`04_ig` & `05_fb`)</h2>
-                    <p class="text-sm text-slate-400">Uploads processed 9:16 Reels from `ready_to_post/`, attaches native music if flagged, types 82-Rule humanized captions, and marks `saved_videos_log.xlsx` as `"Published"`.</p>
+                    <h2 class="text-xl font-semibold">Instagram &amp; Facebook UI Publisher</h2>
+                    <p class="text-sm text-slate-400">Uploads processed vertical videos from ready_to_post/, types scrubbed captions, and updates saved_videos_log.xlsx.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Caption Studio -->
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <h3 class="font-semibold text-base">82-Rule AI Caption Rewriter</h3>
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <h3 class="font-semibold text-base">Caption Draft &amp; Humanizer</h3>
                         <div>
                             <label class="text-xs text-slate-400 block mb-1">Video Hook / Topic</label>
-                            <input id="pub-topic" type="text" value="Why we replaced paid social schedulers with a local Playwright + FFmpeg agent" class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3.5 py-2 text-sm">
+                            <input id="pub-topic" type="text" value="Why we replaced paid schedulers with a local Playwright and FFmpeg pipeline" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="text-xs text-slate-400 block mb-1">Platform</label>
-                                <select id="pub-platform" class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-sm">
+                                <select id="pub-platform" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
                                     <option value="Instagram">Instagram</option>
                                     <option value="Facebook">Facebook</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="text-xs text-slate-400 block mb-1">Sheet Video Row ID</label>
-                                <input id="pub-video-id" type="number" value="1" class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-sm">
+                                <input id="pub-video-id" type="number" value="1" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
                             </div>
                         </div>
-                        <button onclick="draftMetaCaption()" class="w-full bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 font-semibold py-2 rounded-xl text-xs">
-                            Generate 82-Rule Humanized Caption
+                        <button onclick="draftMetaCaption()" class="w-full bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 font-medium py-2 rounded-lg text-xs">
+                            Generate Humanized Caption
                         </button>
-                        <textarea id="pub-caption-box" rows="6" class="w-full bg-dark-900 border border-dark-600 rounded-xl p-3.5 text-xs text-slate-200 font-mono" placeholder="Generated caption will appear here..."></textarea>
+                        <textarea id="pub-caption-box" rows="6" class="w-full bg-dark-900 border border-dark-600 rounded-lg p-3.5 text-xs text-slate-200 font-mono" placeholder="Generated caption will appear here..."></textarea>
                         <div class="grid grid-cols-2 gap-3">
-                            <button onclick="publishReel('Instagram')" class="bg-pink-600 hover:bg-pink-500 text-white font-semibold py-2.5 rounded-xl text-xs transition">
-                                Publish to Instagram Reel
+                            <button onclick="publishReel('Instagram')" class="bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-xs transition">
+                                Publish to Instagram
                             </button>
-                            <button onclick="publishReel('Facebook')" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 rounded-xl text-xs transition">
-                                Publish to Facebook Reel
+                            <button onclick="publishReel('Facebook')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-100 font-medium py-2.5 rounded-lg text-xs transition">
+                                Publish to Facebook
                             </button>
                         </div>
                     </div>
 
-                    <!-- Execution Trace -->
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <h3 class="font-semibold text-base">Live Browser Publisher Execution Log</h3>
-                        <pre id="pub-execution-log" class="bg-dark-900 border border-dark-700 rounded-xl p-4 text-xs text-emerald-300 font-mono overflow-x-auto h-80 custom-scrollbar">Select a video row ID and click Publish to run 04_ig_publisher_commenter.py or 05_fb_publisher_commenter.py...</pre>
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <h3 class="font-semibold text-base">Publisher Execution Log</h3>
+                        <pre id="pub-execution-log" class="bg-dark-900 border border-dark-700 rounded-lg p-4 text-xs text-slate-300 font-mono overflow-x-auto h-80 custom-scrollbar">Select a video row ID and click Publish to run the browser publisher...</pre>
                     </div>
                 </div>
             </div>
 
-            <!-- TAB 5: PHASE 5 AI COMMENTER & AUTO-REPLIER -->
+            <!-- TAB 5: COMMENTER & AUTO-REPLIER -->
             <div id="tab-comments" class="tab-pane hidden space-y-6">
                 <div>
-                    <h2 class="text-2xl font-bold">Phase 5: Autonomous Commenter & Auto-Replier</h2>
-                    <p class="text-sm text-slate-400">Mode 1: Inbox/Notification Auto-Reply | Mode 2: Niche Hashtag Outreach (watches Reel 5–8s, types at 50–90ms/char)</p>
+                    <h2 class="text-xl font-semibold">Commenter &amp; Auto-Replier</h2>
+                    <p class="text-sm text-slate-400">Mode 1: Post/Inbox Auto-Reply | Mode 2: Topic/Hashtag Outreach (5-8s watch delay, 50-90ms/char typing)</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <h3 class="font-semibold text-base">Mode 1: Post / Inbox Comment Auto-Replier</h3>
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <h3 class="font-semibold text-base">Mode 1: Comment Auto-Replier</h3>
                         <div class="grid grid-cols-2 gap-3">
-                            <select id="com-platform" class="bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-sm">
+                            <select id="com-platform" class="bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
                                 <option value="Instagram">Instagram</option>
                                 <option value="Facebook">Facebook</option>
                             </select>
-                            <input id="com-author" type="text" value="@senior_sre" placeholder="Commenter Handle" class="bg-dark-900 border border-dark-600 rounded-xl px-3 py-2 text-sm">
+                            <input id="com-author" type="text" value="@senior_sre" placeholder="Commenter Handle" class="bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
                         </div>
-                        <input id="com-incoming" type="text" value="How did you get FFmpeg and yt-dlp working seamlessly with Chrome cookies?" class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3.5 py-2 text-sm">
-                        <button onclick="runCommentEngine('auto_reply')" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold py-2.5 rounded-xl text-xs transition">
-                            Draft & Type Human Reply (50-90ms delay)
+                        <input id="com-incoming" type="text" value="How do you share Chrome cookies between Playwright, FFmpeg, and yt-dlp?" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
+                        <button onclick="runCommentEngine('auto_reply')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-xs transition">
+                            Draft &amp; Post Human Reply (50-90ms delay)
                         </button>
                     </div>
 
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <h3 class="font-semibold text-base">Mode 2: Niche Reel Outreach Commenter</h3>
-                        <p class="text-xs text-slate-400">Visits target hashtag/topic, watches Reel for 5–8 seconds, reads caption, and types a value-add builder comment.</p>
-                        <input id="com-hashtag" type="text" value="aiagents" placeholder="Target Hashtag (e.g. aiagents, buildinpublic)" class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3.5 py-2 text-sm">
-                        <button onclick="runCommentEngine('outreach')" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-2.5 rounded-xl text-xs transition">
-                            Run Niche Outreach Commenter
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <h3 class="font-semibold text-base">Mode 2: Topic / Hashtag Outreach</h3>
+                        <p class="text-xs text-slate-400">Opens target hashtag posts, simulates a 5-8s watch window, reads captions, and posts a grounded technical reply.</p>
+                        <input id="com-hashtag" type="text" value="aiagents" placeholder="Target Hashtag (e.g. aiagents, buildinpublic)" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
+                        <button onclick="runCommentEngine('outreach')" class="w-full bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-100 font-medium py-2.5 rounded-lg text-xs transition">
+                            Run Topic Outreach Commenter
                         </button>
                     </div>
                 </div>
 
-                <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl">
-                    <h3 class="font-semibold text-sm mb-3">Recent Autonomous Replies & Outreach Log</h3>
+                <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl">
+                    <h3 class="font-semibold text-sm mb-3">Recent Replies &amp; Outreach Log</h3>
                     <div id="comments-log-list" class="space-y-2.5 text-xs"></div>
                 </div>
             </div>
 
-            <!-- TAB 6: COGNITIVE BRAIN & STORY BANK -->
+            <!-- TAB 6: STORY BANK & VOICE RULES -->
             <div id="tab-brain" class="tab-pane hidden space-y-6">
                 <div>
-                    <h2 class="text-2xl font-bold">Cognitive Brain & 82-Rule Humanizer Receipts</h2>
-                    <p class="text-sm text-slate-400">Every generated IG/FB caption and comment cites real builder metrics from your Story Bank and strips all 82 AI slop words.</p>
+                    <h2 class="text-xl font-semibold">Story Bank &amp; Voice Precedence</h2>
+                    <p class="text-sm text-slate-400">Generated posts and replies must cite exact [RECEIPT:id] records from MEMGUARD Story Bank and follow voice.md rules.</p>
                 </div>
                 <div id="brain-receipts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
 
-            <!-- TAB 7: 01 LOGIN SETUP & GUARDRAILS -->
+            <!-- TAB 7: LOGIN SETUP & GUARDRAILS -->
             <div id="tab-login" class="tab-pane hidden space-y-6">
                 <div>
-                    <h2 class="text-2xl font-bold">Phase 1: Persistent Login Engine (`01_login_setup.py`)</h2>
-                    <p class="text-sm text-slate-400">Log into Instagram and Facebook once in `chrome_profile`, or paste session cookies for < 1s instant sync + automatic `cookies.txt` export for `yt-dlp`.</p>
+                    <h2 class="text-xl font-semibold">Persistent Login &amp; Cookie Sync</h2>
+                    <p class="text-sm text-slate-400">Sign in once using chrome_profile or inject session cookies directly to export Netscape cookies.txt for yt-dlp.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <h3 class="font-semibold text-base">Option A: Interactive Persistent Chrome Login</h3>
-                        <p class="text-xs text-slate-400">Launches Chrome with `user_data_dir="G:\Meta agent\chrome_profile"` and `--disable-blink-features=AutomationControlled`. Opens Instagram in Tab 1 and Facebook in Tab 2.</p>
-                        <button onclick="launchInteractiveBrowser()" class="w-full bg-gradient-to-r from-pink-600 to-blue-600 hover:from-pink-500 hover:to-blue-500 text-white font-semibold py-3 rounded-xl text-sm">
-                            Launch Chrome Login Window (IG Tab 1 + FB Tab 2)
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <h3 class="font-semibold text-base">Option A: Persistent Chrome Login</h3>
+                        <p class="text-xs text-slate-400">Launches Chrome with local user_data_dir and AutomationControlled disabled so you can sign in manually.</p>
+                        <button onclick="launchInteractiveBrowser()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-sm">
+                            Launch Chrome Login Window
                         </button>
                     </div>
 
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
-                        <h3 class="font-semibold text-base">Option B: Instant Cookie Injection (< 1s Sync)</h3>
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
+                        <h3 class="font-semibold text-base">Option B: Direct Cookie Injection</h3>
                         <div>
-                            <label class="text-xs text-slate-400 block mb-1">Instagram `sessionid` Cookie</label>
-                            <input id="cookie-ig-sessionid" type="password" placeholder="Paste Instagram sessionid..." class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3.5 py-2 text-sm">
+                            <label class="text-xs text-slate-400 block mb-1">Instagram sessionid Cookie</label>
+                            <input id="cookie-ig-sessionid" type="password" placeholder="Paste Instagram sessionid..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="text-xs text-slate-400 block mb-1">Facebook `c_user`</label>
-                                <input id="cookie-fb-cuser" type="text" placeholder="c_user..." class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3.5 py-2 text-sm">
+                                <label class="text-xs text-slate-400 block mb-1">Facebook c_user</label>
+                                <input id="cookie-fb-cuser" type="text" placeholder="c_user..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
                             </div>
                             <div>
-                                <label class="text-xs text-slate-400 block mb-1">Facebook `xs`</label>
-                                <input id="cookie-fb-xs" type="password" placeholder="xs..." class="w-full bg-dark-900 border border-dark-600 rounded-xl px-3.5 py-2 text-sm">
+                                <label class="text-xs text-slate-400 block mb-1">Facebook xs</label>
+                                <input id="cookie-fb-xs" type="password" placeholder="xs..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
                             </div>
                         </div>
-                        <button onclick="savePlatformCookies()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-xl text-xs">
-                            Save Cookies to `chrome_profile` & Export `cookies.txt` for `yt-dlp`
+                        <button onclick="savePlatformCookies()" class="w-full bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-100 font-medium py-2.5 rounded-lg text-xs">
+                            Save Cookies &amp; Export cookies.txt
                         </button>
                     </div>
                 </div>
@@ -432,52 +639,52 @@
             <div id="tab-seo" class="tab-pane hidden space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <h2 class="text-2xl font-bold">GitHub SEO & Open-Source Launch Agent</h2>
-                        <p class="text-sm text-slate-400">Audits repository discoverability, MIT License, CI workflows, keyword density, and generates Hacker News / Reddit / X viral launch packs.</p>
+                        <h2 class="text-xl font-semibold">GitHub SEO &amp; Repository Health</h2>
+                        <p class="text-sm text-slate-400">Audits repository discoverability, MIT License, CI workflows, keyword coverage, and generates plain launch copy.</p>
                     </div>
                     <div class="flex items-center gap-2.5">
-                        <button onclick="installCommunityFiles()" class="text-xs bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 font-semibold px-3.5 py-2.5 rounded-xl">
-                            Install MIT License & CI Files
+                        <button onclick="installCommunityFiles()" class="text-xs bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 font-medium px-3.5 py-2 rounded-lg">
+                            Install MIT License &amp; CI Files
                         </button>
-                        <button onclick="applyOptimizedReadme()" class="text-xs bg-orange-600 hover:bg-orange-500 text-white font-semibold px-4 py-2.5 rounded-xl">
-                            Write 100/100 SEO README.md
+                        <button onclick="applyOptimizedReadme()" class="text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-4 py-2 rounded-lg">
+                            Write SEO README.md
                         </button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl flex flex-col justify-between">
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl flex flex-col justify-between">
                         <div>
                             <span class="text-xs text-slate-400 uppercase">GitHub SEO Health Score</span>
                             <div class="flex items-baseline gap-3 mt-2">
-                                <span id="seo-score-val" class="text-4xl font-extrabold text-emerald-400">100</span>
-                                <span id="seo-grade-badge" class="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full font-mono">Grade A+</span>
+                                <span id="seo-score-val" class="text-4xl font-bold text-emerald-400">100</span>
+                                <span id="seo-grade-badge" class="text-xs bg-dark-700 border border-dark-600 text-slate-200 px-2.5 py-1 rounded font-mono">Grade A+</span>
                             </div>
                         </div>
                         <div class="mt-4">
-                            <span class="text-xs text-slate-400 block mb-1">Recommended `gh` Topic Command:</span>
-                            <code id="seo-gh-cmd" class="block bg-dark-900 border border-dark-700 p-2.5 rounded-xl text-[11px] text-orange-300 font-mono break-all">gh repo edit ...</code>
+                            <span class="text-xs text-slate-400 block mb-1">Recommended gh Topic Command:</span>
+                            <code id="seo-gh-cmd" class="block bg-dark-900 border border-dark-700 p-2.5 rounded-lg text-[11px] text-slate-300 font-mono break-all">gh repo edit ...</code>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-2 bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-2.5">
+                    <div class="lg:col-span-2 bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-2.5">
                         <h3 class="font-semibold text-sm">Repository Ranking Checklist</h3>
                         <div id="seo-checklist-box" class="space-y-2 text-xs"></div>
                     </div>
                 </div>
 
-                <div class="bg-dark-800 border border-dark-700 p-5 rounded-2xl space-y-4">
+                <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
                     <div class="flex items-center justify-between">
-                        <h3 class="font-semibold text-base">Viral Multi-Channel Launch Pack Generator</h3>
-                        <select id="seo-launch-channel" onchange="loadLaunchPack()" class="bg-dark-900 border border-dark-600 rounded-xl px-3.5 py-2 text-xs">
+                        <h3 class="font-semibold text-base">Launch Copy Generator</h3>
+                        <select id="seo-launch-channel" onchange="loadLaunchPack()" class="bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-xs">
                             <option value="hacker_news">Hacker News (Show HN)</option>
                             <option value="reddit_localllama">Reddit (r/LocalLLaMA)</option>
                             <option value="reddit_selfhosted">Reddit (r/selfhosted)</option>
-                            <option value="twitter_thread">Twitter / X Launch Thread</option>
-                            <option value="release_notes">GitHub Release v1.0.0 Notes</option>
+                            <option value="twitter_thread">X / Twitter Launch Thread</option>
+                            <option value="release_notes">Release Notes</option>
                         </select>
                     </div>
-                    <pre id="seo-launch-output" class="bg-dark-900 border border-dark-700 rounded-xl p-4 text-xs text-slate-200 font-mono whitespace-pre-wrap h-72 overflow-y-auto custom-scrollbar"></pre>
+                    <pre id="seo-launch-output" class="bg-dark-900 border border-dark-700 rounded-lg p-4 text-xs text-slate-200 font-mono whitespace-pre-wrap h-72 overflow-y-auto custom-scrollbar"></pre>
                 </div>
             </div>
 

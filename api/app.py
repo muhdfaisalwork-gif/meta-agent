@@ -611,6 +611,26 @@ async def v2_load_skill(
         raise HTTPException(status_code=404, detail=str(exc))
 
 
+@app.post("/api/v2/scrubber/check")
+async def v2_scrubber_check(request: Request):
+    body = await request.json()
+    text = str(body.get("text", ""))
+    platform = str(body.get("platform", "x"))
+    raw_receipts = body.get("valid_receipts") or []
+    valid_receipts = {str(r).strip() for r in raw_receipts if str(r).strip()}
+    res = mcp_server.scrubber.scrub_four_pass(
+        text,
+        valid_receipts=valid_receipts,
+        platform=platform,
+    )
+    return {
+        "passed": res.passed,
+        "scrubbed_text": res.scrubbed_text,
+        "violations": res.violations,
+        "platform": platform,
+    }
+
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 READY_DIR = get_abs_path("ready_to_post")

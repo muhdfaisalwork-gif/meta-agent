@@ -55,7 +55,7 @@ class FacebookPublisherCommenter:
         """
         Publishes a Reel or Video Post to Facebook via the browser UI and updates saved_videos_log.xlsx.
         """
-        if not self.guardrails.can_publish_reel("Facebook"):
+        if not dry_run and not self.guardrails.can_publish_reel("Facebook"):
             usage = self.guardrails.get_daily_usage("Facebook")
             return {
                 "status": "rate_limited",
@@ -141,14 +141,18 @@ class FacebookPublisherCommenter:
             except Exception as e:
                 logger.warning(f"Facebook browser UI automation note: {e}")
 
-        if video_id:
+        if video_id and not dry_run:
             self.sheet.update_status_by_id(
                 video_id=video_id,
                 repost_status="Published",
                 posted_url=posted_url,
                 ai_caption=caption
             )
-        usage = self.guardrails.record_action("Facebook", "publish", detail=os.path.basename(media_path))
+        usage = (
+            self.guardrails.get_daily_usage("Facebook")
+            if dry_run
+            else self.guardrails.record_action("Facebook", "publish", detail=os.path.basename(media_path))
+        )
 
         return {
             "status": "success",

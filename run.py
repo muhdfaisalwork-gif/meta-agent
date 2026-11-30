@@ -28,9 +28,9 @@ def open_browser(port: int):
 
 def main():
     print("=" * 70)
-    print("  [Meta Nexus Agent] Zero-API Facebook & Instagram Autonomous Studio")
-    print("  [Engine] Playwright Persistent Context + yt-dlp + FFmpeg + Ollama")
-    print("  [Brain] Cognitive Brain Receipts + 82-Rule Strict Humanizer Gate")
+    print("  [Meta Nexus Agent] Multi-Platform Social Media Agent (v2.0)")
+    print("  [Control Plane] Rust Policy Core + MCP 2026-07-28 + A2A v1.0")
+    print("  [Execution Plane] Playwright + yt-dlp + FFmpeg + Ollama + 39 Skills")
     print("=" * 70)
 
     print("\n[1/4] Initializing SQLite database and seeding Story Bank...")

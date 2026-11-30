@@ -9,8 +9,8 @@ LOGS_DIR = os.path.join(ROOT_DIR, "logs")
 os.makedirs(LOGS_DIR, exist_ok=True)
 
 DEFAULT_CONFIG: Dict[str, Any] = {
-    "project_name": "Meta Nexus Agent (Zero-API Facebook & Instagram Autonomous Studio)",
-    "version": "1.0.0",
+    "project_name": "Meta Nexus Agent — Multi-Platform Social Media Agent",
+    "version": "2.0.0",
     "paths": {
         "chrome_profile": "chrome_profile",
         "saved_videos_ig": "saved_videos/instagram",
