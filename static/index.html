@@ -37,17 +37,29 @@
                     Meta Nexus Agent
                     <span class="text-[11px] bg-dark-700 text-slate-300 px-2 py-0.5 rounded font-mono border border-dark-600">MULTI-PLATFORM v2.0</span>
                 </h1>
-                <p class="text-xs text-slate-400">YouTube · Instagram · Facebook · X · TikTok · LinkedIn · Reddit · GitHub</p>
+                <p class="text-xs text-slate-400">YouTube · Instagram · Facebook · Threads · WhatsApp · X · TikTok · LinkedIn · Reddit</p>
             </div>
         </div>
 
         <div class="flex items-center space-x-3">
-            <div class="hidden md:flex items-center space-x-2 text-xs bg-dark-700 px-3 py-1.5 rounded-lg border border-dark-600">
-                <span id="ig-auth-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                <span>IG: <strong id="ig-auth-label" class="font-mono">Ready</strong></span>
+            <div class="hidden xl:flex items-center space-x-2 text-[11px] bg-dark-700 px-3 py-1.5 rounded-lg border border-dark-600">
+                <span class="inline-flex items-center gap-1"><span id="yt-auth-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>YT:<strong id="yt-auth-label" class="font-mono">Local</strong></span></span>
                 <span class="text-slate-600">|</span>
-                <span id="fb-auth-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                <span>FB: <strong id="fb-auth-label" class="font-mono">Ready</strong></span>
+                <span class="inline-flex items-center gap-1"><span id="ig-auth-dot" class="w-2 h-2 rounded-full bg-amber-400"></span><span>IG:<strong id="ig-auth-label" class="font-mono">Ready</strong></span></span>
+                <span class="text-slate-600">|</span>
+                <span class="inline-flex items-center gap-1"><span id="fb-auth-dot" class="w-2 h-2 rounded-full bg-amber-400"></span><span>FB:<strong id="fb-auth-label" class="font-mono">Ready</strong></span></span>
+                <span class="text-slate-600">|</span>
+                <span class="inline-flex items-center gap-1"><span id="th-auth-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>TH:<strong id="th-auth-label" class="font-mono">Local</strong></span></span>
+                <span class="text-slate-600">|</span>
+                <span class="inline-flex items-center gap-1"><span id="wa-auth-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>WA:<strong id="wa-auth-label" class="font-mono">Local</strong></span></span>
+                <span class="text-slate-600">|</span>
+                <span class="inline-flex items-center gap-1"><span id="x-auth-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>X:<strong id="x-auth-label" class="font-mono">Local</strong></span></span>
+                <span class="text-slate-600">|</span>
+                <span class="inline-flex items-center gap-1"><span id="tt-auth-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>TT:<strong id="tt-auth-label" class="font-mono">Local</strong></span></span>
+                <span class="text-slate-600">|</span>
+                <span class="inline-flex items-center gap-1"><span id="li-auth-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>LI:<strong id="li-auth-label" class="font-mono">Local</strong></span></span>
+                <span class="text-slate-600">|</span>
+                <span class="inline-flex items-center gap-1"><span id="rd-auth-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>RD:<strong id="rd-auth-label" class="font-mono">Local</strong></span></span>
             </div>
             <div class="hidden lg:flex items-center space-x-2 text-xs bg-dark-700 px-3 py-1.5 rounded-lg border border-dark-600">
                 <i data-lucide="cpu" class="w-3.5 h-3.5 text-slate-300"></i>
@@ -67,6 +79,15 @@
                 <div>
                     <div class="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Multi-Platform v2</div>
                     <div class="space-y-1">
+                        <button onclick="switchTab('overview')" id="tab-btn-overview" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-100 bg-dark-700 border border-dark-600">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i> Multi-Platform Hub
+                        </button>
+                        <button onclick="switchTab('inbox')" id="tab-btn-inbox" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="inbox" class="w-4 h-4"></i> Unified Inbox
+                        </button>
+                        <button onclick="switchTab('revenue')" id="tab-btn-revenue" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i> Revenue &amp; Outreach
+                        </button>
                         <button onclick="switchTab('skills')" id="tab-btn-skills" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
                             <i data-lucide="book-open" class="w-4 h-4"></i> Skills Library
                         </button>
@@ -85,7 +106,7 @@
                 <div>
                     <div class="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Capture &amp; Publishing</div>
                     <div class="space-y-1">
-                        <button onclick="switchTab('sheet')" id="tab-btn-sheet" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-100 bg-dark-700 border border-dark-600">
+                        <button onclick="switchTab('sheet')" id="tab-btn-sheet" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
                             <i data-lucide="table" class="w-4 h-4"></i> Master Sheet (.xlsx)
                         </button>
                         <button onclick="switchTab('extractor')" id="tab-btn-extractor" class="sidebar-btn flex items-center gap-2.5 w-full px-3 py-2 rounded-lg text-sm font-medium transition text-slate-400 hover:text-slate-200 hover:bg-dark-700/60">
@@ -135,6 +156,119 @@
             <div id="status-banner" class="hidden bg-dark-800 border border-dark-600 text-slate-200 px-4 py-3 rounded-xl text-sm flex items-center justify-between">
                 <span id="status-banner-text">Ready.</span>
                 <button onclick="document.getElementById('status-banner').classList.add('hidden')" class="text-xs text-slate-400 hover:text-white">Dismiss</button>
+            </div>
+
+            <!-- TAB: MULTI-PLATFORM HUB (DEFAULT) -->
+            <div id="tab-overview" class="tab-pane space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-semibold tracking-tight">9-Platform Operations Hub</h2>
+                        <p class="text-sm text-slate-400">YouTube, Instagram, Facebook, Threads, WhatsApp, X, TikTok, LinkedIn, and Reddit routed through REST connectors, Progent Policy Guard, 82-Rule Text Gate, and 39 verified skills.</p>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="loadPlatformsMatrix()" class="text-xs bg-dark-700 hover:bg-dark-600 border border-dark-600 px-3.5 py-2 rounded-lg flex items-center gap-1.5">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Platforms
+                        </button>
+                        <button onclick="switchTab('publisher')" class="text-xs bg-blue-600 hover:bg-blue-500 text-white font-medium px-3.5 py-2 rounded-lg transition">
+                            Open Publisher
+                        </button>
+                    </div>
+                </div>
+
+                <div id="overview-platforms-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div class="bg-dark-800 border border-dark-700 p-4 rounded-xl text-xs text-slate-400">Loading 9-platform matrix...</div>
+                </div>
+            </div>
+
+            <!-- TAB: UNIFIED INBOX (RESTATE WINDOWS) -->
+            <div id="tab-inbox" class="tab-pane hidden space-y-6">
+                <div>
+                    <h2 class="text-xl font-semibold tracking-tight">Unified Inbox &amp; Messaging Window Engine</h2>
+                    <p class="text-sm text-slate-400">Restate durable actors enforce 24h IG/FB/WA customer-service windows, 7d IG private replies, 48h TikTok limits, and TikTok US/EEA DM blocks.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-3.5">
+                        <h3 class="font-semibold text-sm">Record Inbound &amp; Send Durable Reply</h3>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Platform</label>
+                                <select id="inbox-platform" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100">
+                                    <option value="instagram">Instagram</option>
+                                    <option value="facebook_messenger">Facebook Messenger</option>
+                                    <option value="whatsapp">WhatsApp</option>
+                                    <option value="threads">Threads</option>
+                                    <option value="tiktok">TikTok</option>
+                                    <option value="x">X</option>
+                                    <option value="linkedin">LinkedIn</option>
+                                    <option value="youtube">YouTube</option>
+                                    <option value="reddit">Reddit</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Country ISO</label>
+                                <input id="inbox-country" type="text" value="US" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100 font-mono">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Thread Key</label>
+                                <input id="inbox-thread-key" type="text" value="ig_thread:demo_1" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100 font-mono">
+                            </div>
+                        </div>
+                        <textarea id="inbox-draft-text" rows="4" class="w-full bg-dark-900 border border-dark-600 rounded-lg p-3 text-xs text-slate-200 font-mono">Benchmarked our local queue at 420ms p95 latency [RECEIPT:1].</textarea>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="recordInboundAndReply(true)" class="bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-xs transition">
+                                Record Inbound &amp; Reply
+                            </button>
+                            <button onclick="recordInboundAndReply(false)" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-100 font-medium py-2.5 rounded-lg text-xs transition">
+                                Test Reply Without Inbound
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl flex flex-col space-y-3">
+                        <h3 class="font-semibold text-sm">Window &amp; Disclosure Output</h3>
+                        <pre id="inbox-output" class="bg-dark-900 border border-dark-700 rounded-lg p-4 text-xs text-slate-300 font-mono whitespace-pre-wrap flex-1 min-h-[240px] overflow-y-auto custom-scrollbar">Run an inbound/reply check to verify 24h/48h/7d windows and AI bot disclosures.</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: REVENUE & OUTREACH -->
+            <div id="tab-revenue" class="tab-pane hidden space-y-6">
+                <div>
+                    <h2 class="text-xl font-semibold tracking-tight">Revenue, Sponsor Discovery &amp; Buyer-Intent Outreach</h2>
+                    <p class="text-sm text-slate-400">Score inbound buyer leads (0-3 ICP), generate 80-word Story-Bank sponsor pitches, and validate cold-email domain hygiene.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-3">
+                        <h3 class="font-semibold text-sm">Buyer-Intent ICP Scorer (0-3)</h3>
+                        <input id="rev-buyer-title" type="text" value="Founder &amp; CEO" placeholder="Author Title" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                        <textarea id="rev-buyer-text" rows="4" class="w-full bg-dark-900 border border-dark-600 rounded-lg p-3 text-xs font-mono">Looking for agency help replacing our current tool for social automation.</textarea>
+                        <button onclick="runBuyerIntentScore()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2 rounded-lg text-xs transition">Score Lead</button>
+                        <pre id="rev-buyer-output" class="bg-dark-900 border border-dark-700 rounded-lg p-3 text-xs font-mono h-24 overflow-y-auto custom-scrollbar">Ready.</pre>
+                    </div>
+
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-3">
+                        <h3 class="font-semibold text-sm">80-Word Sponsor Pitch</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input id="rev-brand" type="text" value="AcmeCloud" placeholder="Brand" class="bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                            <input id="rev-competitor" type="text" value="InfraWeekly" placeholder="Competitor Channel" class="bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                        </div>
+                        <input id="rev-views" type="number" value="42000" placeholder="30d Engaged Views" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                        <button onclick="runSponsorPitchDraft()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2 rounded-lg text-xs transition">Generate Grounded Pitch</button>
+                        <pre id="rev-pitch-output" class="bg-dark-900 border border-dark-700 rounded-lg p-3 text-xs font-mono whitespace-pre-wrap h-36 overflow-y-auto custom-scrollbar">Ready.</pre>
+                    </div>
+
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-3">
+                        <h3 class="font-semibold text-sm">Cold Email Hygiene Gate</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input id="rev-sender-domain" type="text" value="get-metanexus.com" placeholder="Sender Domain" class="bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                            <input id="rev-recipient" type="text" value="alex@acme.io" placeholder="Recipient Email" class="bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                        </div>
+                        <button onclick="runColdEmailCheck()" class="w-full bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-100 font-medium py-2 rounded-lg text-xs transition">Validate Pitch Hygiene</button>
+                        <pre id="rev-hygiene-output" class="bg-dark-900 border border-dark-700 rounded-lg p-3 text-xs font-mono whitespace-pre-wrap h-44 overflow-y-auto custom-scrollbar">Ready.</pre>
+                    </div>
+                </div>
             </div>
 
             <!-- TAB: SKILLS LIBRARY -->
@@ -239,6 +373,9 @@
                                 <select id="scrub-platform" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100">
                                     <option value="x">X (Twitter)</option>
                                     <option value="instagram">Instagram</option>
+                                    <option value="facebook">Facebook</option>
+                                    <option value="threads">Threads</option>
+                                    <option value="whatsapp">WhatsApp</option>
                                     <option value="linkedin">LinkedIn</option>
                                     <option value="youtube">YouTube</option>
                                     <option value="tiktok">TikTok</option>
@@ -263,8 +400,12 @@
                             <label class="text-xs text-slate-400 block mb-1">Source Platform</label>
                             <select id="triage-platform" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs text-slate-100">
                                 <option value="instagram">Instagram</option>
+                                <option value="facebook">Facebook</option>
+                                <option value="threads">Threads</option>
+                                <option value="whatsapp">WhatsApp</option>
                                 <option value="x">X</option>
                                 <option value="youtube">YouTube</option>
+                                <option value="tiktok">TikTok</option>
                                 <option value="linkedin">LinkedIn</option>
                                 <option value="reddit">Reddit</option>
                             </select>
@@ -333,7 +474,7 @@
             </div>
 
             <!-- TAB 1: MASTER SHEET (saved_videos_log.xlsx) -->
-            <div id="tab-sheet" class="tab-pane space-y-6">
+            <div id="tab-sheet" class="tab-pane hidden space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div>
                         <h2 class="text-xl font-semibold tracking-tight">Master Sheet (saved_videos_log.xlsx)</h2>
@@ -402,16 +543,24 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
-                        <h3 class="font-semibold text-base">Extract Single Reel / Video URL via yt-dlp</h3>
+                        <h3 class="font-semibold text-base">Extract Single Video / Post URL via yt-dlp</h3>
                         <div>
-                            <label class="text-xs text-slate-400 block mb-1">Video URL</label>
-                            <input id="extract-url-input" type="text" placeholder="https://www.instagram.com/reel/... or https://www.facebook.com/reel/..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2.5 text-sm text-white">
+                            <label class="text-xs text-slate-400 block mb-1">Video or Post URL (YouTube, TikTok, X, Threads, Instagram, Facebook, Reddit, LinkedIn)</label>
+                            <input id="extract-url-input" type="text" placeholder="https://www.youtube.com/watch?v=..., https://www.threads.net/@.../post/..., https://www.instagram.com/reel/..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2.5 text-sm text-white">
                         </div>
                         <div>
                             <label class="text-xs text-slate-400 block mb-1">Target Platform</label>
                             <select id="extract-platform-select" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2.5 text-sm text-white">
+                                <option value="Auto-Detect">Auto-Detect from URL</option>
+                                <option value="YouTube">YouTube</option>
                                 <option value="Instagram">Instagram</option>
                                 <option value="Facebook">Facebook</option>
+                                <option value="Threads">Threads</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="X">X</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Reddit">Reddit</option>
                             </select>
                         </div>
                         <button onclick="extractSingleUrl()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-sm transition">
@@ -500,26 +649,43 @@
                 </div>
             </div>
 
-            <!-- TAB 4: 04 & 05 IG & FB PUBLISHER -->
+            <!-- TAB 4: MULTI-PLATFORM PUBLISHER -->
             <div id="tab-publisher" class="tab-pane hidden space-y-6">
                 <div>
-                    <h2 class="text-xl font-semibold">Instagram &amp; Facebook UI Publisher</h2>
-                    <p class="text-sm text-slate-400">Uploads processed vertical videos from ready_to_post/, types scrubbed captions, and updates saved_videos_log.xlsx.</p>
+                    <h2 class="text-xl font-semibold">Multi-Platform Publisher</h2>
+                    <p class="text-sm text-slate-400">Publishes scrubbed copy and media across YouTube, Instagram, Facebook, Threads, WhatsApp, X, TikTok, LinkedIn, and Reddit.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
-                        <h3 class="font-semibold text-base">Caption Draft &amp; Humanizer</h3>
+                        <h3 class="font-semibold text-base">Caption Draft &amp; Progent + 82-Rule Gate</h3>
                         <div>
                             <label class="text-xs text-slate-400 block mb-1">Video Hook / Topic</label>
                             <input id="pub-topic" type="text" value="Why we replaced paid schedulers with a local Playwright and FFmpeg pipeline" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Post / Video Title (YouTube, Reddit)</label>
+                                <input id="pub-title" type="text" value="How we cut webhook latency from 1.2s to 420ms" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Subreddit or WhatsApp Recipient</label>
+                                <input id="pub-target-extra" type="text" value="SideProject" placeholder="e.g. SideProject or +15551234567" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm font-mono">
+                            </div>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="text-xs text-slate-400 block mb-1">Platform</label>
                                 <select id="pub-platform" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
-                                    <option value="Instagram">Instagram</option>
+                                    <option value="YouTube">YouTube</option>
+                                    <option value="Instagram" selected>Instagram</option>
                                     <option value="Facebook">Facebook</option>
+                                    <option value="Threads">Threads</option>
+                                    <option value="WhatsApp">WhatsApp</option>
+                                    <option value="X">X</option>
+                                    <option value="TikTok">TikTok</option>
+                                    <option value="LinkedIn">LinkedIn</option>
+                                    <option value="Reddit">Reddit</option>
                                 </select>
                             </div>
                             <div>
@@ -527,23 +693,43 @@
                                 <input id="pub-video-id" type="number" value="1" class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
                             </div>
                         </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-300">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input id="pub-dry-run" type="checkbox" checked class="rounded bg-dark-900 border-dark-600">
+                                Dry-Run Mode
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input id="pub-is-sponsored" type="checkbox" class="rounded bg-dark-900 border-dark-600">
+                                Sponsored (#ad check)
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input id="pub-ai-disclosure" type="checkbox" class="rounded bg-dark-900 border-dark-600">
+                                AI Media Disclosed
+                            </label>
+                        </div>
                         <button onclick="draftMetaCaption()" class="w-full bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 font-medium py-2 rounded-lg text-xs">
                             Generate Humanized Caption
                         </button>
-                        <textarea id="pub-caption-box" rows="6" class="w-full bg-dark-900 border border-dark-600 rounded-lg p-3.5 text-xs text-slate-200 font-mono" placeholder="Generated caption will appear here..."></textarea>
-                        <div class="grid grid-cols-2 gap-3">
-                            <button onclick="publishReel('Instagram')" class="bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-xs transition">
-                                Publish to Instagram
-                            </button>
-                            <button onclick="publishReel('Facebook')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-100 font-medium py-2.5 rounded-lg text-xs transition">
-                                Publish to Facebook
-                            </button>
+                        <textarea id="pub-caption-box" rows="5" class="w-full bg-dark-900 border border-dark-600 rounded-lg p-3.5 text-xs text-slate-200 font-mono" placeholder="Generated caption will appear here..."></textarea>
+                        <button onclick="publishSelectedPlatform()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-xs transition">
+                            Publish to Selected Platform
+                        </button>
+                        <div class="grid grid-cols-3 sm:grid-cols-9 gap-1.5">
+                            <button onclick="publishReel('YouTube')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded text-[11px] font-mono">YT</button>
+                            <button onclick="publishReel('Instagram')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded text-[11px] font-mono">IG</button>
+                            <button onclick="publishReel('Facebook')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded text-[11px] font-mono">FB</button>
+                            <button onclick="publishReel('Threads')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded text-[11px] font-mono">TH</button>
+                            <button onclick="publishReel('WhatsApp')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded text-[11px] font-mono">WA</button>
+                            <button onclick="publishReel('X')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded text-[11px] font-mono">X</button>
+                            <button onclick="publishReel('TikTok')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded text-[11px] font-mono">TT</button>
+                            <button onclick="publishReel('LinkedIn')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded text-[11px] font-mono">LI</button>
+                            <button onclick="publishReel('Reddit')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded text-[11px] font-mono">RD</button>
                         </div>
                     </div>
 
                     <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
                         <h3 class="font-semibold text-base">Publisher Execution Log</h3>
-                        <pre id="pub-execution-log" class="bg-dark-900 border border-dark-700 rounded-lg p-4 text-xs text-slate-300 font-mono overflow-x-auto h-80 custom-scrollbar">Select a video row ID and click Publish to run the browser publisher...</pre>
+                        <pre id="pub-execution-log" class="bg-dark-900 border border-dark-700 rounded-lg p-4 text-xs text-slate-300 font-mono overflow-x-auto h-96 custom-scrollbar">Select any of the 9 platforms and click Publish...</pre>
                     </div>
                 </div>
             </div>
@@ -552,7 +738,7 @@
             <div id="tab-comments" class="tab-pane hidden space-y-6">
                 <div>
                     <h2 class="text-xl font-semibold">Commenter &amp; Auto-Replier</h2>
-                    <p class="text-sm text-slate-400">Mode 1: Post/Inbox Auto-Reply | Mode 2: Topic/Hashtag Outreach (5-8s watch delay, 50-90ms/char typing)</p>
+                    <p class="text-sm text-slate-400">Mode 1: Quarantined Inbound Auto-Reply | Mode 2: Topic/Hashtag Outreach across all 9 platforms (50-90ms/char typing).</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -560,8 +746,15 @@
                         <h3 class="font-semibold text-base">Mode 1: Comment Auto-Replier</h3>
                         <div class="grid grid-cols-2 gap-3">
                             <select id="com-platform" class="bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
-                                <option value="Instagram">Instagram</option>
+                                <option value="YouTube">YouTube</option>
+                                <option value="Instagram" selected>Instagram</option>
                                 <option value="Facebook">Facebook</option>
+                                <option value="Threads">Threads</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="X">X</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Reddit">Reddit</option>
                             </select>
                             <input id="com-author" type="text" value="@senior_sre" placeholder="Commenter Handle" class="bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-sm">
                         </div>
@@ -599,33 +792,72 @@
             <!-- TAB 7: LOGIN SETUP & GUARDRAILS -->
             <div id="tab-login" class="tab-pane hidden space-y-6">
                 <div>
-                    <h2 class="text-xl font-semibold">Persistent Login &amp; Cookie Sync</h2>
-                    <p class="text-sm text-slate-400">Sign in once using chrome_profile or inject session cookies directly to export Netscape cookies.txt for yt-dlp.</p>
+                    <h2 class="text-xl font-semibold">Persistent Login &amp; Multi-Platform Cookie Sync</h2>
+                    <p class="text-sm text-slate-400">Sign in across all 9 platforms using chrome_profile or inject session cookies directly to export Netscape cookies.txt for yt-dlp.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
-                        <h3 class="font-semibold text-base">Option A: Persistent Chrome Login</h3>
-                        <p class="text-xs text-slate-400">Launches Chrome with local user_data_dir and AutomationControlled disabled so you can sign in manually.</p>
+                        <h3 class="font-semibold text-base">Option A: Persistent Chrome Multi-Tab Login</h3>
+                        <p class="text-xs text-slate-400">Select which platform tabs to open with AutomationControlled disabled so you can sign in once and persist cookies.</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                            <label class="flex items-center gap-1.5 bg-dark-900 border border-dark-600 px-2.5 py-2 rounded-lg"><input id="login-plat-youtube" type="checkbox" checked> YouTube</label>
+                            <label class="flex items-center gap-1.5 bg-dark-900 border border-dark-600 px-2.5 py-2 rounded-lg"><input id="login-plat-instagram" type="checkbox" checked> Instagram</label>
+                            <label class="flex items-center gap-1.5 bg-dark-900 border border-dark-600 px-2.5 py-2 rounded-lg"><input id="login-plat-facebook" type="checkbox" checked> Facebook</label>
+                            <label class="flex items-center gap-1.5 bg-dark-900 border border-dark-600 px-2.5 py-2 rounded-lg"><input id="login-plat-threads" type="checkbox" checked> Threads</label>
+                            <label class="flex items-center gap-1.5 bg-dark-900 border border-dark-600 px-2.5 py-2 rounded-lg"><input id="login-plat-whatsapp" type="checkbox" checked> WhatsApp</label>
+                            <label class="flex items-center gap-1.5 bg-dark-900 border border-dark-600 px-2.5 py-2 rounded-lg"><input id="login-plat-x" type="checkbox" checked> X</label>
+                            <label class="flex items-center gap-1.5 bg-dark-900 border border-dark-600 px-2.5 py-2 rounded-lg"><input id="login-plat-tiktok" type="checkbox" checked> TikTok</label>
+                            <label class="flex items-center gap-1.5 bg-dark-900 border border-dark-600 px-2.5 py-2 rounded-lg"><input id="login-plat-linkedin" type="checkbox" checked> LinkedIn</label>
+                            <label class="flex items-center gap-1.5 bg-dark-900 border border-dark-600 px-2.5 py-2 rounded-lg"><input id="login-plat-reddit" type="checkbox" checked> Reddit</label>
+                        </div>
                         <button onclick="launchInteractiveBrowser()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-lg text-sm">
                             Launch Chrome Login Window
                         </button>
                     </div>
 
-                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-4">
-                        <h3 class="font-semibold text-base">Option B: Direct Cookie Injection</h3>
-                        <div>
-                            <label class="text-xs text-slate-400 block mb-1">Instagram sessionid Cookie</label>
-                            <input id="cookie-ig-sessionid" type="password" placeholder="Paste Instagram sessionid..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-dark-800 border border-dark-700 p-5 rounded-xl space-y-3">
+                        <h3 class="font-semibold text-base">Option B: Direct Cookie Injection (All 9 Platforms)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Instagram sessionid</label>
+                                <input id="cookie-ig-sessionid" type="password" placeholder="Instagram sessionid..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">YouTube SAPISID</label>
+                                <input id="cookie-yt-sapisid" type="password" placeholder="YouTube SAPISID..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                            </div>
                             <div>
                                 <label class="text-xs text-slate-400 block mb-1">Facebook c_user</label>
-                                <input id="cookie-fb-cuser" type="text" placeholder="c_user..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
+                                <input id="cookie-fb-cuser" type="text" placeholder="c_user..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
                             </div>
                             <div>
                                 <label class="text-xs text-slate-400 block mb-1">Facebook xs</label>
-                                <input id="cookie-fb-xs" type="password" placeholder="xs..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3.5 py-2 text-sm">
+                                <input id="cookie-fb-xs" type="password" placeholder="xs..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Threads sessionid</label>
+                                <input id="cookie-th-sessionid" type="password" placeholder="Threads sessionid..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">WhatsApp wa_session</label>
+                                <input id="cookie-wa-session" type="password" placeholder="WhatsApp session..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">X auth_token</label>
+                                <input id="cookie-x-authtoken" type="password" placeholder="X auth_token..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">TikTok sessionid</label>
+                                <input id="cookie-tt-sessionid" type="password" placeholder="TikTok sessionid..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">LinkedIn li_at</label>
+                                <input id="cookie-li-at" type="password" placeholder="LinkedIn li_at..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Reddit reddit_session</label>
+                                <input id="cookie-rd-session" type="password" placeholder="Reddit reddit_session..." class="w-full bg-dark-900 border border-dark-600 rounded-lg px-3 py-2 text-xs">
                             </div>
                         </div>
                         <button onclick="savePlatformCookies()" class="w-full bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-100 font-medium py-2.5 rounded-lg text-xs">
@@ -691,6 +923,6 @@
         </main>
     </div>
 
-    <script src="/static/js/app.js"></script>
+    <script src="/static/js/app.js?v=2.1"></script>
 </body>
 </html>

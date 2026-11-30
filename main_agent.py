@@ -75,14 +75,16 @@ class MetaMasterOrchestrator:
             "guardrails": limits
         }
 
-    def run_full_autonomous_cycle(self, dry_run: bool = False) -> Dict[str, Any]:
+    def run_full_autonomous_cycle(self, dry_run: bool = False, platforms: Any = None) -> Dict[str, Any]:
         """
-        Executes a complete end-to-end cycle:
-        1. Extracts Saved Videos from IG & FB via yt-dlp -> updates saved_videos_log.xlsx
-        2. Mixes downloaded videos with local MP3 tracks (20% original / 85% music) -> ready_to_post/
-        3. Publishes 1 Instagram Reel and 1 Facebook Reel -> marks "Published" in saved_videos_log.xlsx
-        4. Runs AI Auto-Reply on pending comments with 82-Rule Humanizer & 50-90ms typing delay
+        Executes an end-to-end cycle:
+        1. Extracts Saved Videos via yt-dlp -> updates saved_videos_log.xlsx
+        2. Mixes downloaded videos with local MP3 tracks -> ready_to_post/
+        3. Runs Instagram + Facebook Reel & Comment phases (for sheet compatibility)
+        4. Dispatches across any additional requested platforms (YouTube, Threads, WhatsApp, X, TikTok, LinkedIn, Reddit) via MultiPlatformDispatcher
         """
+        from python_workers.multi_platform import MultiPlatformDispatcher, SUPPORTED_PLATFORMS
+
         extractor = mod_02.SavedVideoExtractor(headless=True)
         step1_extract = extractor.run_extraction_pipeline(platform="both", max_items=2)
 
@@ -96,9 +98,24 @@ class MetaMasterOrchestrator:
         step5_fb_pub = fb_bot.publish_reel_or_post(dry_run=dry_run)
         step6_fb_reply = fb_bot.auto_reply_comments()
 
+        target_platforms = platforms if platforms is not None else [
+            p for p in SUPPORTED_PLATFORMS if p not in ("Instagram", "Facebook")
+        ]
+        dispatcher = MultiPlatformDispatcher()
+        multi_dispatches: Dict[str, Any] = {}
+        for plat in target_platforms:
+            if plat.lower() in ("instagram", "facebook"):
+                continue
+            multi_dispatches[plat] = dispatcher.publish(
+                platform=plat,
+                title="Local multi-platform queue check",
+                caption="Verified queue telemetry via SQLite receipt [RECEIPT:1].",
+                dry_run=True if dry_run else False,
+            )
+
         return {
             "status": "success",
-            "cycle": "Full Autonomous Meta Agent Pipeline",
+            "cycle": "Full Autonomous 9-Platform Agent Pipeline",
             "step_1_saved_extraction": {
                 "processed_count": step1_extract.get("processed_count", 0),
                 "excel_sheet": step1_extract.get("excel_sheet")
@@ -109,21 +126,28 @@ class MetaMasterOrchestrator:
             "step_3_instagram_publish": step3_ig_pub,
             "step_4_instagram_auto_reply": step4_ig_reply,
             "step_5_facebook_publish": step5_fb_pub,
-            "step_6_facebook_auto_reply": step6_fb_reply
+            "step_6_facebook_auto_reply": step6_fb_reply,
+            "multi_platform_dispatches": multi_dispatches,
         }
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Meta Nexus Agent - Master CLI & Autonomous Controller")
+    from python_workers.multi_platform import MultiPlatformDispatcher
+
+    parser = argparse.ArgumentParser(description="Meta Nexus Agent - Master CLI & 9-Platform Controller")
     parser.add_argument("--status", action="store_true", help="Show full Meta Agent status, sheet counts, and rate limits")
-    parser.add_argument("--login", action="store_true", help="Run Phase 1: Interactive Chrome Login Setup (IG + FB)")
+    parser.add_argument("--login", action="store_true", help="Run Phase 1: Interactive Chrome Login Setup across all platforms")
     parser.add_argument("--extract", action="store_true", help="Run Phase 2: Scrape Saved Videos + yt-dlp + Update Excel Sheet")
     parser.add_argument("--mix", action="store_true", help="Run Phase 3: Mix Downloaded Videos with Local MP3 Tracks")
+    parser.add_argument("--platform", type=str, default="Instagram", help="Target platform (YouTube, Instagram, Facebook, Threads, WhatsApp, X, TikTok, LinkedIn, Reddit)")
+    parser.add_argument("--platforms", type=str, help="Comma-separated platforms for --auto")
+    parser.add_argument("--publish", action="store_true", help="Publish to --platform via MultiPlatformDispatcher")
+    parser.add_argument("--reply", type=str, help="Draft/send a reply to a comment on --platform")
     parser.add_argument("--publish-ig", action="store_true", help="Run Phase 4: Publish Next Ready Reel to Instagram")
     parser.add_argument("--publish-fb", action="store_true", help="Run Phase 4: Publish Next Ready Reel to Facebook")
     parser.add_argument("--reply-ig", action="store_true", help="Run Phase 5: Auto-Reply to Instagram Comments")
     parser.add_argument("--reply-fb", action="store_true", help="Run Phase 5: Auto-Reply to Facebook Comments")
-    parser.add_argument("--auto", action="store_true", help="Execute Full End-to-End Autonomous Cycle (Extract -> Mix -> Publish -> Reply)")
+    parser.add_argument("--auto", action="store_true", help="Execute Full End-to-End Autonomous Cycle")
     parser.add_argument("--dry-run", action="store_true", help="Run publish actions in safe verification mode")
     args = parser.parse_args()
 
@@ -138,6 +162,12 @@ def main():
         print(json.dumps(res, indent=2))
     elif args.mix:
         res = mod_03.process_pending_sheet_videos()
+        print(json.dumps(res, indent=2))
+    elif args.publish:
+        res = MultiPlatformDispatcher().publish(platform=args.platform, dry_run=args.dry_run)
+        print(json.dumps(res, indent=2))
+    elif args.reply:
+        res = MultiPlatformDispatcher().run_comment(platform=args.platform, comment_text=args.reply)
         print(json.dumps(res, indent=2))
     elif args.publish_ig:
         ig = mod_04.InstagramPublisherCommenter(headless=False)
@@ -156,7 +186,8 @@ def main():
         res = fb.auto_reply_comments()
         print(json.dumps(res, indent=2))
     elif args.auto:
-        res = orchestrator.run_full_autonomous_cycle(dry_run=args.dry_run)
+        plats = [p.strip() for p in args.platforms.split(",") if p.strip()] if args.platforms else None
+        res = orchestrator.run_full_autonomous_cycle(dry_run=args.dry_run, platforms=plats)
         print(json.dumps(res, indent=2))
     else:
         print(json.dumps(orchestrator.get_system_status(), indent=2))

@@ -66,10 +66,26 @@ app.add_middleware(
 app.include_router(seo.router)
 
 
+@app.middleware("http")
+async def add_no_cache_headers(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static"):
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
+        response.headers["Pragma"] = "no-cache"
+    return response
+
+
 class CookiePayload(BaseModel):
     ig_sessionid: Optional[str] = None
     fb_c_user: Optional[str] = None
     fb_xs: Optional[str] = None
+    x_auth_token: Optional[str] = None
+    tiktok_sessionid: Optional[str] = None
+    linkedin_li_at: Optional[str] = None
+    youtube_sapisid: Optional[str] = None
+    reddit_session: Optional[str] = None
+    threads_sessionid: Optional[str] = None
+    whatsapp_session: Optional[str] = None
 
 
 class ExtractPayload(BaseModel):
@@ -101,8 +117,14 @@ class PublishPayload(BaseModel):
     video_id: Optional[int] = None
     media_path: Optional[str] = None
     caption: Optional[str] = None
+    title: Optional[str] = None
     native_music_query: Optional[str] = None
     dry_run: bool = False
+    is_sponsored: bool = False
+    uses_synthetic_ai_media: bool = False
+    ai_synthetic_disclosure_toggle: bool = False
+    subreddit: Optional[str] = "SideProject"
+    recipient_id: Optional[str] = ""
 
 
 class CommentPayload(BaseModel):
@@ -138,16 +160,37 @@ def save_cookies(payload: CookiePayload):
     return engine.save_platform_cookies(
         ig_sessionid=payload.ig_sessionid,
         fb_c_user=payload.fb_c_user,
-        fb_xs=payload.fb_xs
+        fb_xs=payload.fb_xs,
+        x_auth_token=payload.x_auth_token,
+        tiktok_sessionid=payload.tiktok_sessionid,
+        linkedin_li_at=payload.linkedin_li_at,
+        youtube_sapisid=payload.youtube_sapisid,
+        reddit_session=payload.reddit_session,
+        threads_sessionid=payload.threads_sessionid,
+        whatsapp_session=payload.whatsapp_session,
     )
 
 
 @app.post("/api/auth/launch-browser")
-def launch_interactive_login():
-    threading.Thread(target=mod_01.run_interactive_login, kwargs={"wait_seconds": 180}, daemon=True).start()
+async def launch_interactive_login(request: Request):
+    platforms = None
+    try:
+        raw_body = await request.body()
+        if raw_body:
+            data = await request.json()
+            if isinstance(data, dict) and data.get("platforms"):
+                platforms = [str(p) for p in data["platforms"]]
+    except Exception:
+        platforms = None
+    threading.Thread(
+        target=mod_01.run_interactive_login,
+        kwargs={"wait_seconds": 180, "platforms": platforms},
+        daemon=True,
+    ).start()
     return {
         "status": "launched",
-        "message": "Launched Chrome Persistent Context with Instagram (Tab 1) and Facebook (Tab 2). Log in and close the window to lock cookies."
+        "platforms": platforms or ["instagram", "facebook", "threads", "whatsapp", "youtube", "x", "tiktok", "linkedin", "reddit"],
+        "message": "Launched Chrome Persistent Context across requested platforms. Sign in and close the window to lock cookies.",
     }
 
 
@@ -177,7 +220,8 @@ def download_excel_sheet():
 def run_extractor(payload: ExtractPayload):
     extractor = mod_02.SavedVideoExtractor(headless=True)
     if payload.url and payload.url.strip():
-        return extractor.process_video_url(payload.url.strip(), platform=payload.platform if payload.platform != "both" else None)
+        plat = None if payload.platform.lower() in ("both", "auto", "auto-detect") else payload.platform
+        return extractor.process_video_url(payload.url.strip(), platform=plat)
     return extractor.run_extraction_pipeline(platform=payload.platform, max_items=payload.max_items)
 
 
@@ -235,41 +279,36 @@ def draft_caption(payload: CaptionDraftPayload):
 
 @app.post("/api/publish")
 def publish_media(payload: PublishPayload):
-    if payload.platform.lower() == "facebook":
-        fb = mod_05.FacebookPublisherCommenter(headless=True)
-        return fb.publish_reel_or_post(
-            video_id=payload.video_id,
-            media_path=payload.media_path,
-            caption=payload.caption,
-            native_music_query=payload.native_music_query,
-            dry_run=payload.dry_run
-        )
-    ig = mod_04.InstagramPublisherCommenter(headless=True)
-    return ig.publish_reel_or_post(
+    from python_workers.multi_platform import MultiPlatformDispatcher
+
+    return MultiPlatformDispatcher().publish(
+        platform=payload.platform,
         video_id=payload.video_id,
         media_path=payload.media_path,
         caption=payload.caption,
+        title=payload.title,
         native_music_query=payload.native_music_query,
-        dry_run=payload.dry_run
+        dry_run=payload.dry_run,
+        is_sponsored=payload.is_sponsored,
+        uses_synthetic_ai_media=payload.uses_synthetic_ai_media,
+        ai_synthetic_disclosure_toggle=payload.ai_synthetic_disclosure_toggle,
+        subreddit=payload.subreddit,
+        recipient_id=payload.recipient_id,
     )
 
 
 @app.post("/api/comments/run")
 def run_comments(payload: CommentPayload):
-    inc = None
-    if payload.comment_text:
-        inc = [{"author": payload.author_name or "@user", "text": payload.comment_text}]
+    from python_workers.multi_platform import MultiPlatformDispatcher
 
-    if payload.platform.lower() == "facebook":
-        fb = mod_05.FacebookPublisherCommenter(headless=True)
-        if payload.mode == "outreach":
-            return fb.outreach_niche_commenting(topic=payload.hashtag_or_topic)
-        return fb.auto_reply_comments(post_context=payload.post_context, incoming_comments=inc)
-    else:
-        ig = mod_04.InstagramPublisherCommenter(headless=True)
-        if payload.mode == "outreach":
-            return ig.outreach_niche_commenting(hashtag=payload.hashtag_or_topic)
-        return ig.auto_reply_comments(post_context=payload.post_context, incoming_comments=inc)
+    return MultiPlatformDispatcher().run_comment(
+        platform=payload.platform,
+        mode=payload.mode,
+        post_context=payload.post_context,
+        comment_text=payload.comment_text,
+        author_name=payload.author_name or "@user",
+        hashtag_or_topic=payload.hashtag_or_topic,
+    )
 
 
 @app.get("/api/comments/log")
@@ -492,6 +531,14 @@ async def a2a_task_handler(request: Request):
     return {"a2aVersion": "1.0", "taskId": task_id, "state": "working"}
 
 
+@app.get("/api/v2/platforms")
+def v2_platforms_matrix():
+    from python_workers.multi_platform import MultiPlatformDispatcher
+
+    platforms = MultiPlatformDispatcher().get_platforms_matrix()
+    return {"count": len(platforms), "platforms": platforms}
+
+
 @app.post("/api/v2/lint/youtube")
 async def v2_lint_youtube(request: Request):
     body = await request.json()
@@ -524,6 +571,97 @@ async def v2_record_inbound(request: Request):
         country_iso=str(body.get("country_iso", "US")),
     )
     return {"status": "recorded", "thread_key": thread_key}
+
+
+@app.post("/api/v2/inbox/reply")
+async def v2_inbox_reply(request: Request):
+    from fastapi.responses import JSONResponse
+    from python_workers.policy_bridge import PlatformStateError
+
+    body = await request.json()
+    thread_key = str(body.get("thread_key", "")).strip()
+    if not thread_key:
+        return JSONResponse(status_code=400, content={"error": "thread_key is required"})
+
+    platform = str(body.get("platform", "instagram")).strip().lower()
+    country_iso = str(body.get("country_iso", "US")).strip().upper()
+    if body.get("record_inbound_first"):
+        mcp_server.restate_host.record_inbound_event(
+            object_key=thread_key,
+            platform=platform,
+            country_iso=country_iso,
+        )
+
+    try:
+        final_copy = mcp_server.restate_host.execute_durable_thread_reply(
+            object_key=thread_key,
+            idempotency_key=str(body.get("idempotency_key", f"idem:{thread_key}")),
+            draft_body=str(body.get("draft_text", "")),
+            is_comment_private_reply=bool(body.get("is_comment_private_reply", False)),
+            is_approved_whatsapp_template=bool(body.get("is_approved_whatsapp_template", False)),
+        )
+        return {"status": "sent", "thread_key": thread_key, "platform": platform, "final_copy": final_copy}
+    except PlatformStateError as exc:
+        return JSONResponse(status_code=422, content={"status": "blocked", "error": str(exc)})
+
+
+@app.post("/api/v2/revenue/extract-sponsors")
+async def v2_extract_sponsors(request: Request):
+    from dataclasses import asdict
+    from python_workers.pipelines.revenue_and_outreach import extract_sponsors_from_transcript
+
+    body = await request.json()
+    extractions = extract_sponsors_from_transcript(
+        video_id=str(body.get("video_id", "vid_1")),
+        description_text=str(body.get("description_text", "")),
+        transcript_segments=list(body.get("transcript_segments") or []),
+    )
+    return {"count": len(extractions), "sponsors": [asdict(e) for e in extractions]}
+
+
+@app.post("/api/v2/revenue/sponsor-pitch")
+async def v2_sponsor_pitch(request: Request):
+    from python_workers.pipelines.revenue_and_outreach import draft_80_word_sponsor_pitch
+
+    body = await request.json()
+    pitch = draft_80_word_sponsor_pitch(
+        brand_name=str(body.get("brand_name", "AcmeCloud")),
+        competitor_channel_name=str(body.get("competitor_channel_name", "InfraWeekly")),
+        trailing_30d_engaged_views=int(body.get("trailing_30d_engaged_views", 42000)),
+        trailing_30d_ctr_pct=float(body.get("trailing_30d_ctr_pct", 5.8)),
+        trailing_30d_avd_min=float(body.get("trailing_30d_avd_min", 6.4)),
+        receipt_id=str(body.get("receipt_id", "1")),
+        postal_address=str(body.get("postal_address", "100 Main St, Austin, TX 78701")),
+    )
+    return {"pitch": pitch, "word_count": len(pitch.split())}
+
+
+@app.post("/api/v2/revenue/score-buyer")
+async def v2_score_buyer(request: Request):
+    from python_workers.pipelines.revenue_and_outreach import score_buyer_intent_icp
+
+    body = await request.json()
+    score = score_buyer_intent_icp(
+        text=str(body.get("text", "")),
+        author_title=str(body.get("author_title", "")),
+    )
+    return {"score": score, "max_score": 3, "enrich_eligible": score >= 2}
+
+
+@app.post("/api/v2/revenue/cold-email-check")
+async def v2_cold_email_check(request: Request):
+    from python_workers.pipelines.revenue_and_outreach import validate_cold_email_hygiene
+
+    body = await request.json()
+    errors = validate_cold_email_hygiene(
+        sender_domain=str(body.get("sender_domain", "")),
+        primary_domain=str(body.get("primary_domain", "")),
+        recipient_email=str(body.get("recipient_email", "")),
+        body_text=str(body.get("body_text", "")),
+        recent_bounce_rate_pct=float(body.get("recent_bounce_rate_pct", 0.0)),
+        recent_spam_complaint_pct=float(body.get("recent_spam_complaint_pct", 0.0)),
+    )
+    return {"passed": len(errors) == 0, "errors": errors}
 
 
 @app.post("/api/v2/policy/issue-approval")

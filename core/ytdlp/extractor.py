@@ -30,12 +30,33 @@ class YtDlpExtractor:
 
     def detect_platform(self, url: str) -> str:
         u = url.lower()
+        if "youtube.com" in u or "youtu.be" in u:
+            return "YouTube"
+        if "tiktok.com" in u:
+            return "TikTok"
+        if "x.com" in u or "twitter.com" in u:
+            return "X"
+        if "linkedin.com" in u:
+            return "LinkedIn"
+        if "reddit.com" in u or "redd.it" in u:
+            return "Reddit"
+        if "threads.net" in u:
+            return "Threads"
         if "facebook.com" in u or "fb.watch" in u or "fb.com" in u:
             return "Facebook"
+        if "instagram.com" in u:
+            return "Instagram"
         return "Instagram"
 
     def _get_target_dir(self, platform: str) -> str:
-        return self.fb_dir if platform.lower() == "facebook" else self.ig_dir
+        low = platform.lower()
+        if low == "facebook":
+            return self.fb_dir
+        if low == "instagram":
+            return self.ig_dir
+        plat_dir = os.path.join(os.path.dirname(self.ig_dir), low)
+        os.makedirs(plat_dir, exist_ok=True)
+        return plat_dir
 
     def _build_ydl_opts(self, output_template: str, use_browser_cookies: bool = False) -> Dict[str, Any]:
         opts: Dict[str, Any] = {
@@ -73,8 +94,16 @@ class YtDlpExtractor:
         target_dir = self._get_target_dir(plat)
 
         # Clean shortcode or slug from URL for deterministic filename
-        shortcode_match = re.search(r"/(?:reel|reels|p|watch|videos|v)/([A-Za-z0-9_-]+)", url)
-        slug = shortcode_match.group(1) if shortcode_match else f"media_{abs(hash(url)) % 1000000}"
+        shortcode_match = re.search(
+            r"(?:v=|/(?:reel|reels|p|watch|videos|v|shorts|video|status|comments|posts)/)([A-Za-z0-9_-]+)"
+            r"|youtu\.be/([A-Za-z0-9_-]+)",
+            url,
+        )
+        slug = (
+            (shortcode_match.group(1) or shortcode_match.group(2))
+            if shortcode_match
+            else f"media_{abs(hash(url)) % 1000000}"
+        )
         output_template = os.path.join(target_dir, f"{plat.lower()}_{slug}.%(ext)s")
         expected_mp4 = os.path.join(target_dir, f"{plat.lower()}_{slug}.mp4")
 

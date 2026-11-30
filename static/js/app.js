@@ -31,6 +31,7 @@ function switchTab(tabId) {
         activeBtn.classList.remove('text-slate-400');
     }
 
+    if (tabId === 'overview') loadPlatformsMatrix();
     if (tabId === 'skills') loadMarketingSkills();
     if (tabId === 'approvals') loadA2ACard();
     if (tabId === 'sheet') loadSheetRows();
@@ -40,6 +41,143 @@ function switchTab(tabId) {
         loadSeoAudit();
         loadLaunchPack();
     }
+}
+
+async function loadPlatformsMatrix() {
+    const grid = document.getElementById('overview-platforms-grid');
+    if (!grid) return;
+    try {
+        const res = await fetch('/api/v2/platforms');
+        const data = await res.json();
+        const platforms = data.platforms || [];
+        if (platforms.length === 0) {
+            grid.innerHTML = `<div class="bg-dark-800 border border-dark-700 p-4 rounded-xl text-xs text-slate-400">No platforms configured.</div>`;
+            return;
+        }
+        grid.innerHTML = platforms.map(p => {
+            const statusCls = p.connected
+                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+            const statusText = p.connected ? 'CONNECTED' : 'LOCAL MODE';
+            const caps = (p.capabilities || []).map(c =>
+                `<span class="text-[10px] font-mono bg-dark-900 border border-dark-700 text-slate-300 px-2 py-0.5 rounded">${escapeHtml(c)}</span>`
+            ).join('');
+            return `
+                <div class="bg-dark-800 border border-dark-700 rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-mono font-bold bg-dark-700 border border-dark-600 text-slate-200 px-2 py-0.5 rounded">${escapeHtml(p.short_code)}</span>
+                                <h3 class="text-sm font-semibold text-slate-100">${escapeHtml(p.name)}</h3>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono border ${statusCls}">${statusText}</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-slate-400">auth=${escapeHtml(p.auth_method)} | skill=${escapeHtml(p.skill_slug || '')} | cap=${escapeHtml(p.daily_cap)}/day</div>
+                        <div class="flex flex-wrap gap-1.5 pt-1">${caps}</div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 pt-2 border-t border-dark-700">
+                        <button onclick="openPlatformAction('${escapeHtml(p.name)}', 'publisher')" class="bg-blue-600 hover:bg-blue-500 text-white py-1.5 rounded-lg text-[11px] font-medium transition">Publish</button>
+                        <button onclick="openPlatformAction('${escapeHtml(p.name)}', 'comments')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded-lg text-[11px] transition">Reply</button>
+                        <button onclick="openSkillFromHub('${escapeHtml(p.skill_slug || '')}')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded-lg text-[11px] transition">Skill</button>
+                        <button onclick="openPlatformAction('${escapeHtml(p.name)}', 'login')" class="bg-dark-700 hover:bg-dark-600 border border-dark-600 text-slate-200 py-1.5 rounded-lg text-[11px] transition">Auth</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    } catch (e) {
+        grid.innerHTML = `<div class="bg-dark-800 border border-dark-700 p-4 rounded-xl text-xs text-rose-400">${escapeHtml(e.message)}</div>`;
+    }
+}
+
+function openPlatformAction(platformName, tabId) {
+    if (tabId === 'publisher') {
+        const sel = document.getElementById('pub-platform');
+        if (sel) sel.value = platformName;
+    } else if (tabId === 'comments') {
+        const sel = document.getElementById('com-platform');
+        if (sel) sel.value = platformName;
+    }
+    switchTab(tabId);
+}
+
+async function openSkillFromHub(slug) {
+    switchTab('skills');
+    if (slug) {
+        await inspectMarketingSkill(slug);
+    }
+}
+
+async function recordInboundAndReply(recordFirst) {
+    const outEl = document.getElementById('inbox-output');
+    const payload = {
+        platform: document.getElementById('inbox-platform')?.value || 'instagram',
+        country_iso: document.getElementById('inbox-country')?.value.trim() || 'US',
+        thread_key: document.getElementById('inbox-thread-key')?.value.trim() || 'ig_thread:demo_1',
+        draft_text: document.getElementById('inbox-draft-text')?.value || '',
+        record_inbound_first: Boolean(recordFirst),
+        idempotency_key: `ui:${Date.now()}`
+    };
+    try {
+        const res = await fetch('/api/v2/inbox/reply', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        outEl.textContent = JSON.stringify(data, null, 2);
+        showBanner(`Unified Inbox (${res.status}): ${data.status || data.error}`);
+    } catch (e) {
+        outEl.textContent = e.message;
+    }
+}
+
+async function runBuyerIntentScore() {
+    const outEl = document.getElementById('rev-buyer-output');
+    const payload = {
+        author_title: document.getElementById('rev-buyer-title')?.value || '',
+        text: document.getElementById('rev-buyer-text')?.value || ''
+    };
+    const res = await fetch('/api/v2/revenue/score-buyer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    outEl.textContent = JSON.stringify(await res.json(), null, 2);
+}
+
+async function runSponsorPitchDraft() {
+    const outEl = document.getElementById('rev-pitch-output');
+    const payload = {
+        brand_name: document.getElementById('rev-brand')?.value || 'AcmeCloud',
+        competitor_channel_name: document.getElementById('rev-competitor')?.value || 'InfraWeekly',
+        trailing_30d_engaged_views: parseInt(document.getElementById('rev-views')?.value || '42000', 10)
+    };
+    const res = await fetch('/api/v2/revenue/sponsor-pitch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    outEl.textContent = data.pitch || JSON.stringify(data, null, 2);
+}
+
+async function runColdEmailCheck() {
+    const outEl = document.getElementById('rev-hygiene-output');
+    const bodyText = document.getElementById('rev-pitch-output')?.textContent || '';
+    const payload = {
+        sender_domain: document.getElementById('rev-sender-domain')?.value || 'get-metanexus.com',
+        primary_domain: 'metanexus.ai',
+        recipient_email: document.getElementById('rev-recipient')?.value || 'alex@acme.io',
+        body_text: bodyText,
+        recent_bounce_rate_pct: 0.4,
+        recent_spam_complaint_pct: 0.01
+    };
+    const res = await fetch('/api/v2/revenue/cold-email-check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    outEl.textContent = JSON.stringify(await res.json(), null, 2);
 }
 
 async function loadMarketingSkills() {
@@ -296,12 +434,27 @@ async function loadSystemStatus() {
         const res = await fetch('/api/status');
         const data = await res.json();
 
-        const igOk = data.auth?.instagram_authenticated;
-        const fbOk = data.auth?.facebook_authenticated;
-        document.getElementById('ig-auth-dot').className = `w-2 h-2 rounded-full ${igOk ? 'bg-emerald-400' : 'bg-amber-400'}`;
-        document.getElementById('ig-auth-label').textContent = igOk ? 'Connected' : 'Local Mode';
-        document.getElementById('fb-auth-dot').className = `w-2 h-2 rounded-full ${fbOk ? 'bg-emerald-400' : 'bg-amber-400'}`;
-        document.getElementById('fb-auth-label').textContent = fbOk ? 'Connected' : 'Local Mode';
+        const platMap = data.auth?.platforms || {};
+        const headerSpecs = [
+            ['youtube', 'yt-auth-dot', 'yt-auth-label', 'Live', 'Local'],
+            ['instagram', 'ig-auth-dot', 'ig-auth-label', 'Connected', 'Local Mode'],
+            ['facebook', 'fb-auth-dot', 'fb-auth-label', 'Connected', 'Local Mode'],
+            ['threads', 'th-auth-dot', 'th-auth-label', 'Live', 'Local'],
+            ['whatsapp', 'wa-auth-dot', 'wa-auth-label', 'Live', 'Local'],
+            ['x', 'x-auth-dot', 'x-auth-label', 'Live', 'Local'],
+            ['tiktok', 'tt-auth-dot', 'tt-auth-label', 'Live', 'Local'],
+            ['linkedin', 'li-auth-dot', 'li-auth-label', 'Live', 'Local'],
+            ['reddit', 'rd-auth-dot', 'rd-auth-label', 'Live', 'Local'],
+        ];
+        headerSpecs.forEach(([key, dotId, lblId, okTxt, localTxt]) => {
+            const ok = key === 'instagram'
+                ? Boolean(data.auth?.instagram_authenticated)
+                : (key === 'facebook' ? Boolean(data.auth?.facebook_authenticated) : Boolean(platMap[key]?.authenticated));
+            const dot = document.getElementById(dotId);
+            const lbl = document.getElementById(lblId);
+            if (dot) dot.className = `w-2 h-2 rounded-full ${ok ? 'bg-emerald-400' : 'bg-amber-400'}`;
+            if (lbl) lbl.textContent = ok ? okTxt : localTxt;
+        });
 
         document.getElementById('active-llm-badge').textContent = `${data.llm?.active_provider}/${data.llm?.current_model}`;
 
@@ -480,18 +633,41 @@ async function draftMetaCaption() {
     showBanner(`Caption generated via ${data.provider}/${data.model_used} (AI Tells: ${data.audit?.ai_tell_count || 0}).`);
 }
 
+async function publishSelectedPlatform() {
+    const platform = document.getElementById('pub-platform')?.value || 'Instagram';
+    await publishReel(platform);
+}
+
 async function publishReel(platform) {
     const videoId = parseInt(document.getElementById('pub-video-id').value || '1', 10);
     const caption = document.getElementById('pub-caption-box').value;
-    showBanner(`Running ${platform} UI Publisher for Row #${videoId}...`);
+    const title = document.getElementById('pub-title')?.value || '';
+    const dryRun = Boolean(document.getElementById('pub-dry-run')?.checked);
+    const isSponsored = Boolean(document.getElementById('pub-is-sponsored')?.checked);
+    const aiDisclosure = Boolean(document.getElementById('pub-ai-disclosure')?.checked);
+    const targetExtra = document.getElementById('pub-target-extra')?.value.trim() || '';
+    const sel = document.getElementById('pub-platform');
+    if (sel) sel.value = platform;
+    showBanner(`Running ${platform} Publisher for Row #${videoId} (dry_run=${dryRun})...`);
     const res = await fetch('/api/publish', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ platform, video_id: videoId, caption })
+        body: JSON.stringify({
+            platform,
+            video_id: videoId,
+            caption,
+            title,
+            dry_run: dryRun,
+            is_sponsored: isSponsored,
+            uses_synthetic_ai_media: aiDisclosure,
+            ai_synthetic_disclosure_toggle: aiDisclosure,
+            subreddit: targetExtra || 'SideProject',
+            recipient_id: targetExtra
+        })
     });
     const data = await res.json();
     document.getElementById('pub-execution-log').textContent = JSON.stringify(data, null, 2);
-    showBanner(`${platform} publish complete. Sheet updated.`);
+    showBanner(data.message || `${platform} publish complete.`);
     loadSystemStatus();
 }
 
@@ -556,23 +732,51 @@ async function loadBrainData() {
 }
 
 async function launchInteractiveBrowser() {
-    const res = await fetch('/api/auth/launch-browser', { method: 'POST' });
+    const platIds = [
+        ['youtube', 'login-plat-youtube'],
+        ['instagram', 'login-plat-instagram'],
+        ['facebook', 'login-plat-facebook'],
+        ['threads', 'login-plat-threads'],
+        ['whatsapp', 'login-plat-whatsapp'],
+        ['x', 'login-plat-x'],
+        ['tiktok', 'login-plat-tiktok'],
+        ['linkedin', 'login-plat-linkedin'],
+        ['reddit', 'login-plat-reddit'],
+    ];
+    const platforms = platIds
+        .filter(([, elId]) => document.getElementById(elId)?.checked)
+        .map(([key]) => key);
+    const res = await fetch('/api/auth/launch-browser', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ platforms })
+    });
     const data = await res.json();
     showBanner(data.message);
 }
 
 async function savePlatformCookies() {
-    const ig = document.getElementById('cookie-ig-sessionid').value.trim();
-    const fbC = document.getElementById('cookie-fb-cuser').value.trim();
-    const fbXs = document.getElementById('cookie-fb-xs').value.trim();
+    const payload = {
+        ig_sessionid: document.getElementById('cookie-ig-sessionid')?.value.trim() || null,
+        fb_c_user: document.getElementById('cookie-fb-cuser')?.value.trim() || null,
+        fb_xs: document.getElementById('cookie-fb-xs')?.value.trim() || null,
+        threads_sessionid: document.getElementById('cookie-th-sessionid')?.value.trim() || null,
+        whatsapp_session: document.getElementById('cookie-wa-session')?.value.trim() || null,
+        x_auth_token: document.getElementById('cookie-x-authtoken')?.value.trim() || null,
+        tiktok_sessionid: document.getElementById('cookie-tt-sessionid')?.value.trim() || null,
+        linkedin_li_at: document.getElementById('cookie-li-at')?.value.trim() || null,
+        youtube_sapisid: document.getElementById('cookie-yt-sapisid')?.value.trim() || null,
+        reddit_session: document.getElementById('cookie-rd-session')?.value.trim() || null,
+    };
     const res = await fetch('/api/auth/cookies', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ig_sessionid: ig || null, fb_c_user: fbC || null, fb_xs: fbXs || null })
+        body: JSON.stringify(payload)
     });
     const data = await res.json();
     showBanner(data.message);
     loadSystemStatus();
+    loadPlatformsMatrix();
 }
 
 async function runFullAutoCycle() {
@@ -585,6 +789,7 @@ async function runFullAutoCycle() {
 
 document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
+    loadPlatformsMatrix();
     loadSystemStatus();
     loadMusicLibrary();
     loadSheetRows();

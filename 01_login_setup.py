@@ -13,7 +13,7 @@ import sys
 import json
 import time
 import argparse
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -22,19 +22,39 @@ from core.config_loader import get_logger
 
 logger = get_logger("01_login_setup")
 
+PLATFORM_LOGIN_URLS: Dict[str, str] = {
+    "instagram": "https://www.instagram.com/",
+    "facebook": "https://www.facebook.com/",
+    "threads": "https://www.threads.net/login",
+    "whatsapp": "https://web.whatsapp.com/",
+    "youtube": "https://studio.youtube.com/",
+    "x": "https://x.com/i/flow/login",
+    "tiktok": "https://www.tiktok.com/login",
+    "linkedin": "https://www.linkedin.com/login",
+    "reddit": "https://www.reddit.com/login/",
+}
 
-def run_interactive_login(wait_seconds: int = 180) -> Dict[str, Any]:
+
+def run_interactive_login(wait_seconds: int = 180, platforms: Optional[List[str]] = None) -> Dict[str, Any]:
     """
-    Launches headed Chrome with persistent profile, opens Instagram in Tab 1
-    and Facebook in Tab 2 so the user can log in once.
+    Launches headed Chrome with persistent profile and opens tabs for the requested
+    platforms (defaulting to all 9 supported social platforms) so the user can log in once.
     """
     engine = MetaBrowserEngine(headless=False)
     if not engine.is_playwright_available():
         return {"status": "error", "message": "Playwright is not installed. Run: pip install playwright && playwright install chromium"}
 
+    target_platforms = [
+        p.lower() for p in (platforms or ["instagram", "facebook", "threads", "whatsapp", "youtube", "x", "tiktok", "linkedin", "reddit"])
+        if p.lower() in PLATFORM_LOGIN_URLS
+    ]
+    if not target_platforms:
+        target_platforms = ["instagram", "facebook"]
+
     print("=" * 70)
     print("  META NEXUS AGENT - PHASE 1: PERSISTENT LOGIN SETUP")
     print(f"  Profile Directory: {engine.chrome_profile_dir}")
+    print(f"  Platforms        : {', '.join(target_platforms)}")
     print("=" * 70)
     print("\n[1/3] Launching Chrome with --disable-blink-features=AutomationControlled...")
 
@@ -42,24 +62,21 @@ def run_interactive_login(wait_seconds: int = 180) -> Dict[str, Any]:
     with sync_playwright() as p:
         context = engine.launch_persistent_context(p, headless=False)
         pages = context.pages
-        tab_ig = pages[0] if pages else context.new_page()
-        tab_fb = context.new_page()
+        opened_tabs = []
+        for idx, plat_key in enumerate(target_platforms):
+            tab = pages[0] if (idx == 0 and pages) else context.new_page()
+            opened_tabs.append((plat_key, tab))
 
-        print("[2/3] Opening Instagram (Tab 1) and Facebook (Tab 2)...")
-        try:
-            tab_ig.goto("https://www.instagram.com/", timeout=45000)
-        except Exception as e:
-            logger.warning(f"Instagram load warning: {e}")
-
-        try:
-            tab_fb.goto("https://www.facebook.com/", timeout=45000)
-        except Exception as e:
-            logger.warning(f"Facebook load warning: {e}")
+        print(f"[2/3] Opening {len(opened_tabs)} platform login tabs...")
+        for plat_key, tab in opened_tabs:
+            try:
+                tab.goto(PLATFORM_LOGIN_URLS[plat_key], timeout=45000)
+            except Exception as e:
+                logger.warning(f"{plat_key} load warning: {e}")
 
         print("\n>>> ACTION REQUIRED:")
-        print("    1. Log into Instagram in Tab 1 and click 'Save Login Info'.")
-        print("    2. Log into Facebook in Tab 2 and save session.")
-        print(f"    3. Close the browser window when done (or wait up to {wait_seconds}s).\n")
+        print("    1. Sign in across the opened platform tabs and save login info.")
+        print(f"    2. Close the browser window when done (or wait up to {wait_seconds}s).\n")
 
         start_t = time.time()
         while time.time() - start_t < wait_seconds:

@@ -65,12 +65,12 @@ class MetaNexusMCPServer:
         return [
             {
                 "name": "extract_saved_video_ytdlp",
-                "description": "Downloads an Instagram or Facebook Reel/Video via yt-dlp using chrome_profile cookies, rewrites caption with the 82-Rule Humanizer, and updates saved_videos_log.xlsx.",
+                "description": "Downloads a Video/Post from any supported platform via yt-dlp using chrome_profile cookies, rewrites caption with the 82-Rule Humanizer, and updates saved_videos_log.xlsx.",
                 "inputSchema": {
                     "type": "object",
                     "properties": {
-                        "url": {"type": "string", "description": "Instagram or Facebook Reel/Video URL to extract and download"},
-                        "platform": {"type": "string", "enum": ["Instagram", "Facebook"], "default": "Instagram"}
+                        "url": {"type": "string", "description": "Video or post URL to extract and download"},
+                        "platform": {"type": "string", "enum": ["YouTube", "Instagram", "Facebook", "Threads", "WhatsApp", "X", "TikTok", "LinkedIn", "Reddit"], "default": "Instagram"}
                     },
                     "required": ["url"]
                 }
@@ -93,12 +93,12 @@ class MetaNexusMCPServer:
             },
             {
                 "name": "draft_meta_caption",
-                "description": "Drafts or rewrites an Instagram/Facebook Reel caption strictly passing the 82-Rule Humanizer Gate and grounded in verified Story Bank receipts.",
+                "description": "Drafts or rewrites a platform caption strictly passing the 82-Rule Humanizer Gate and grounded in verified Story Bank receipts.",
                 "inputSchema": {
                     "type": "object",
                     "properties": {
                         "topic_or_title": {"type": "string", "description": "Core hook or topic of the Reel/Post"},
-                        "platform": {"type": "string", "enum": ["Instagram", "Facebook"], "default": "Instagram"},
+                        "platform": {"type": "string", "enum": ["YouTube", "Instagram", "Facebook", "Threads", "WhatsApp", "X", "TikTok", "LinkedIn", "Reddit"], "default": "Instagram"},
                         "hook_formula": {"type": "string", "default": "R2"}
                     },
                     "required": ["topic_or_title"]
@@ -130,16 +130,50 @@ class MetaNexusMCPServer:
             },
             {
                 "name": "auto_reply_meta_comments",
-                "description": "Drafts and posts authentic human replies to Instagram or Facebook comments using Local Ollama / 82-Rule Humanizer and 50-90ms keystroke simulation.",
+                "description": "Drafts and posts authentic human replies across any of the 9 supported platforms using the 82-Rule Humanizer.",
                 "inputSchema": {
                     "type": "object",
                     "properties": {
-                        "platform": {"type": "string", "enum": ["Instagram", "Facebook"], "default": "Instagram"},
+                        "platform": {"type": "string", "enum": ["YouTube", "Instagram", "Facebook", "Threads", "WhatsApp", "X", "TikTok", "LinkedIn", "Reddit"], "default": "Instagram"},
                         "post_context": {"type": "string", "description": "Caption or topic of the post"},
                         "comment_text": {"type": "string", "description": "Comment text to reply to"},
                         "author_name": {"type": "string", "default": "@builder"}
                     },
                     "required": ["comment_text"]
+                }
+            },
+            {
+                "name": "list_social_platforms",
+                "description": "Lists all 9 supported social media platforms (YouTube, Instagram, Facebook, Threads, WhatsApp, X, TikTok, LinkedIn, Reddit) with auth status and bound marketing skills.",
+                "inputSchema": {"type": "object", "properties": {}}
+            },
+            {
+                "name": "publish_social_post",
+                "description": "Publishes or dry-run validates a post across any of the 9 platforms through Progent Policy Gate + 82-Rule Text Gate.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "platform": {"type": "string", "enum": ["YouTube", "Instagram", "Facebook", "Threads", "WhatsApp", "X", "TikTok", "LinkedIn", "Reddit"], "default": "X"},
+                        "title": {"type": "string"},
+                        "caption": {"type": "string"},
+                        "video_id": {"type": "integer"},
+                        "dry_run": {"type": "boolean", "default": True}
+                    },
+                    "required": ["platform", "caption"]
+                }
+            },
+            {
+                "name": "reply_social_comment",
+                "description": "Quarantines, drafts, and logs a reply across any of the 9 platforms via MultiPlatformDispatcher.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "platform": {"type": "string", "enum": ["YouTube", "Instagram", "Facebook", "Threads", "WhatsApp", "X", "TikTok", "LinkedIn", "Reddit"]},
+                        "comment_text": {"type": "string"},
+                        "author_name": {"type": "string", "default": "@user"},
+                        "post_context": {"type": "string", "default": ""}
+                    },
+                    "required": ["platform", "comment_text"]
                 }
             },
             {
@@ -320,13 +354,38 @@ class MetaNexusMCPServer:
                 dry_run=arguments.get("dry_run", False)
             )
         elif name == "auto_reply_meta_comments":
-            plat = arguments.get("platform", "Instagram")
-            inc = [{"author": arguments.get("author_name", "@user"), "text": arguments["comment_text"]}]
-            if plat.lower() == "facebook":
-                fb = mod_05.FacebookPublisherCommenter(headless=True)
-                return fb.auto_reply_comments(post_context=arguments.get("post_context", ""), incoming_comments=inc)
-            ig = mod_04.InstagramPublisherCommenter(headless=True)
-            return ig.auto_reply_comments(post_context=arguments.get("post_context", ""), incoming_comments=inc)
+            from python_workers.multi_platform import MultiPlatformDispatcher
+
+            return MultiPlatformDispatcher().run_comment(
+                platform=arguments.get("platform", "Instagram"),
+                post_context=arguments.get("post_context", ""),
+                comment_text=arguments.get("comment_text"),
+                author_name=arguments.get("author_name", "@user"),
+            )
+        elif name == "list_social_platforms":
+            from python_workers.multi_platform import MultiPlatformDispatcher
+
+            plats = MultiPlatformDispatcher().get_platforms_matrix()
+            return {"count": len(plats), "platforms": plats}
+        elif name == "publish_social_post":
+            from python_workers.multi_platform import MultiPlatformDispatcher
+
+            return MultiPlatformDispatcher().publish(
+                platform=arguments.get("platform", "X"),
+                video_id=arguments.get("video_id"),
+                caption=arguments.get("caption"),
+                title=arguments.get("title"),
+                dry_run=bool(arguments.get("dry_run", True)),
+            )
+        elif name == "reply_social_comment":
+            from python_workers.multi_platform import MultiPlatformDispatcher
+
+            return MultiPlatformDispatcher().run_comment(
+                platform=arguments.get("platform", "X"),
+                comment_text=arguments.get("comment_text"),
+                author_name=arguments.get("author_name", "@user"),
+                post_context=arguments.get("post_context", ""),
+            )
         elif name == "get_master_sheet_rows":
             rows = self.sheet.get_all_rows(
                 platform=arguments.get("platform"),

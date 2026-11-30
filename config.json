@@ -14,6 +14,13 @@
   "accounts": {
     "ig_username": "your_ig_username",
     "fb_username": "your_fb_username",
+    "youtube_channel": "",
+    "threads_handle": "",
+    "whatsapp_phone_id": "",
+    "x_handle": "",
+    "tiktok_handle": "",
+    "linkedin_urn": "urn:li:person:me",
+    "reddit_subreddit": "SideProject",
     "niche_hashtags": [
       "aiagents",
       "softwareengineering",
