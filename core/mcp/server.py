@@ -238,6 +238,31 @@ class MetaNexusMCPServer:
                     },
                     "required": ["arms", "context_vector"]
                 }
+            },
+            {
+                "name": "list_marketing_skills",
+                "description": "Lists SHA-256 verified curated marketing skills (Corey/Kostja MIT packs + local Instagram skills) filterable by source, category, or query.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "source": {"type": "string"},
+                        "category": {"type": "string"},
+                        "query": {"type": "string"}
+                    }
+                }
+            },
+            {
+                "name": "load_marketing_skill",
+                "description": "Loads a SHA-256 verified curated marketing skill markdown payload with optional references and voice.md/Story Bank grounding.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "slug": {"type": "string"},
+                        "include_references": {"type": "boolean", "default": True},
+                        "grounded": {"type": "boolean", "default": True}
+                    },
+                    "required": ["slug"]
+                }
             }
         ]
 
@@ -376,6 +401,25 @@ class MetaNexusMCPServer:
                 "scrubbed_text": scrub.scrubbed_text,
                 "idempotency_key": arguments.get("idempotency_key", ""),
             }
+        elif name == "list_marketing_skills":
+            from python_workers.skills_registry import MarketingSkillRegistry
+
+            registry = MarketingSkillRegistry()
+            skills = registry.list_skills(
+                source=arguments.get("source"),
+                category=arguments.get("category"),
+                query=arguments.get("query"),
+            )
+            return {"count": len(skills), "skills": skills}
+        elif name == "load_marketing_skill":
+            from python_workers.skills_registry import MarketingSkillRegistry
+
+            registry = MarketingSkillRegistry()
+            return registry.load_skill(
+                slug=str(arguments.get("slug", "")),
+                include_references=bool(arguments.get("include_references", True)),
+                grounded=bool(arguments.get("grounded", True)),
+            )
         raise ValueError(f"Unknown MCP tool: {name}")
 
     def handle_request(self, req: Dict[str, Any]) -> Optional[Dict[str, Any]]:

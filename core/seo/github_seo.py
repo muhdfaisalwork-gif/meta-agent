@@ -329,11 +329,19 @@ G:\\Meta agent\\
 ├── run_mcp.py                   # Model Context Protocol (MCP 2026-07-28) Server for Claude Desktop & Cursor
 ├── launch.bat                   # 1-Click Windows Studio Launcher
 ├── crates\\                      # Rust Control Plane (policy-core, scrubber-pyo3, control-plane :8090)
-├── python_workers\\              # Python Execution Plane (linters, FFmpeg factory, LinUCB, quarantined triage)
+├── python_workers\\              # Python Execution Plane (linters, FFmpeg factory, LinUCB, skills_registry, triage)
+├── core\\skills\\marketing\\      # 30 MIT hash-pinned marketing & platform skills (Corey + Kostja + IG suite)
 ├── config\\                      # Bifrost LLM Gateway & OTel Collector secret-redacting pipelines
 ├── sql\\                         # PostgreSQL Memory Tax archive + MEMGUARD Story Bank + bi-temporal CRM schema
 └── docker-compose.yml           # Postgres 17, NATS JetStream, Restate, Bifrost, Nango & OTel Collector
 ```
+
+### Curated Marketing Skills Library (`core/skills/marketing/`)
+
+- **30 MIT-Licensed Skills** imported as **Markdown-only** (`SKILL.md` + `references/*.md`, zero executable scripts) and pinned via LF-normalized SHA-256 digests (`core/skills/marketing/manifest.sha256.json`):
+  - **18 Strategy, Copywriting, Ads & Outreach Skills** (`corey/*`) covering product marketing, copywriting, copy-editing, ad-creative, cold-email, offers, launch, marketing-psychology, and video.
+  - **12 Platform & Paid-Ads Skills** (`kostja/*`) covering YouTube SEO, TikTok, X, LinkedIn, Reddit, GitHub, Meta/TikTok/YouTube/LinkedIn Ads, creator programs, and EGC.
+  - **Fail-Closed Verification & Grounding**: `MarketingSkillRegistry` enforces SHA-256 manifest parity, hidden-Unicode & prompt-injection blocking, and strict `voice.md` + `MEMGUARD` Story Bank receipt precedence across `/api/v2/skills` and MCP `2026-07-28` (`list_marketing_skills`, `load_marketing_skill`).
 
 ---
 

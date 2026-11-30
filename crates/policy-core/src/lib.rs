@@ -152,7 +152,8 @@ impl ProgentPolicyGate {
     pub fn classify_tier(tool_name: &str) -> RiskTier {
         match tool_name {
             "scrape_research" | "sync_analytics" | "whisperx_align" | "crm_lookup"
-            | "ad_library_scan" | "lint_youtube_package" => RiskTier::Tier1Read,
+            | "ad_library_scan" | "lint_youtube_package" | "triage_untrusted_inbound"
+            | "list_marketing_skills" | "load_marketing_skill" => RiskTier::Tier1Read,
             "ffmpeg_mix" | "create_draft" | "crm_add_note" | "open_learnings_pr"
             | "select_bandit_arm" => RiskTier::Tier2InternalWrite,
             "publish_post" | "upload_video" | "reply_comment" | "send_warm_dm"
@@ -763,5 +764,11 @@ mod tests {
             &[],
         );
         assert!(res.is_err());
+    }
+
+    #[test]
+    fn skill_tools_are_tier1_read_only() {
+        assert_eq!(ProgentPolicyGate::classify_tier("list_marketing_skills"), RiskTier::Tier1Read);
+        assert_eq!(ProgentPolicyGate::classify_tier("load_marketing_skill"), RiskTier::Tier1Read);
     }
 }

@@ -118,6 +118,8 @@ class ProgentPolicyGate:
         "ad_library_scan": RiskTier.TIER_1_READ,
         "lint_youtube_package": RiskTier.TIER_1_READ,
         "triage_untrusted_inbound": RiskTier.TIER_1_READ,
+        "list_marketing_skills": RiskTier.TIER_1_READ,
+        "load_marketing_skill": RiskTier.TIER_1_READ,
         "ffmpeg_mix": RiskTier.TIER_2_INTERNAL_WRITE,
         "create_draft": RiskTier.TIER_2_INTERNAL_WRITE,
         "crm_add_note": RiskTier.TIER_2_INTERNAL_WRITE,

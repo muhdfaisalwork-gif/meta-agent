@@ -4,7 +4,7 @@ import threading
 import importlib
 from contextlib import asynccontextmanager
 from typing import Dict, Any, Optional, List
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
@@ -557,6 +557,58 @@ async def v2_issue_approval(request: Request):
         ttl_secs=int(body.get("ttl_secs", 300)),
     )
     return tok.__dict__
+
+
+@app.get("/api/v2/skills")
+async def v2_list_skills(
+    source: Optional[str] = None,
+    category: Optional[str] = None,
+    query: Optional[str] = None,
+):
+    from python_workers.policy_bridge import PolicyError
+    from python_workers.skills_registry import MarketingSkillRegistry
+
+    try:
+        items = MarketingSkillRegistry().list_skills(
+            source=source, category=category, query=query
+        )
+        return {"count": len(items), "skills": items}
+    except PolicyError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+
+
+@app.post("/api/v2/skills/verify")
+async def v2_verify_skills():
+    from python_workers.policy_bridge import PolicyError
+    from python_workers.skills_registry import MarketingSkillRegistry
+
+    try:
+        return MarketingSkillRegistry().verify_manifest()
+    except PolicyError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+
+
+@app.get("/api/v2/skills/{slug:path}")
+async def v2_load_skill(
+    slug: str,
+    include_references: bool = True,
+    grounded: bool = True,
+):
+    from python_workers.policy_bridge import PolicyError
+    from python_workers.skills_registry import MarketingSkillRegistry
+
+    try:
+        return MarketingSkillRegistry().load_skill(
+            slug=slug,
+            include_references=include_references,
+            grounded=grounded,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except PolicyError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
 
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

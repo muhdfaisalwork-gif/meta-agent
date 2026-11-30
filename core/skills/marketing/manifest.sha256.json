@@ -1,0 +1,672 @@
+{
+  "version": 1,
+  "sources": {
+    "corey": {
+      "repo": "https://github.com/coreyhaines31/marketingskills.git",
+      "license": "MIT",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64"
+    },
+    "kostja": {
+      "repo": "https://github.com/kostja94/marketing-skills.git",
+      "license": "MIT",
+      "commit": "ac823a127782355339f21aef6c87f1ccff751c84"
+    }
+  },
+  "files": {
+    "corey/ad-creative/SKILL.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "3bbdaafe85e7be03eb8501919eafbc804dbf6052c1597d3afff7756c1d72667f",
+      "bytes": 27152
+    },
+    "corey/ad-creative/references/awareness-headlines.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "0f9b2408e402ad03956ff84bf31e5c594371dd3e2974c5390c42af4e3c60ed4d",
+      "bytes": 6765
+    },
+    "corey/ad-creative/references/creative-review-page.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "03518911b1648bce12a3d579c5979b97442af50de24ff74809a43ba3395dcb3a",
+      "bytes": 9602
+    },
+    "corey/ad-creative/references/creative-roadmap.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "a0be737841d8a73f0cf02094c9ed1e3f7c050e1c6f867794b1fa8b64dbf3b50e",
+      "bytes": 9010
+    },
+    "corey/ad-creative/references/generative-tools.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "4b9de6f12d1dec258711a979431b979902d6d0076173e7a27d70754d8c5c7dca",
+      "bytes": 26886
+    },
+    "corey/ad-creative/references/hook-system.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "2967ecbf32423bbb70ca9587b0af8d257466c852106fe909f6447bbab9a18002",
+      "bytes": 10030
+    },
+    "corey/ad-creative/references/imessage-video-ads.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "99627f4a43f9ee8394be49c95bb865496037cf9901dfcdc1d1b0af9d86396aec",
+      "bytes": 19922
+    },
+    "corey/ad-creative/references/meta-creative-formats.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "46f6261b368f720f960367f7c164bf9ac23520504331d3b325215d100edccbdf",
+      "bytes": 10938
+    },
+    "corey/ad-creative/references/motion-video-ads.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "05908657e1c587a19382f50901666acc722d8f48425fc59c2b8cd777d83ed139",
+      "bytes": 11790
+    },
+    "corey/ad-creative/references/platform-specs.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "de69753161071a8d3e4d244280562810a6c4d6ae2696c5a21940f983abd0aa8e",
+      "bytes": 6525
+    },
+    "corey/ad-creative/references/short-form-video-specs.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "1aa1cc498e350ed00ec4783b60d2eddee5bc98f25750761f6086742d0758f953",
+      "bytes": 19389
+    },
+    "corey/ad-creative/references/static-ad-templates.md": {
+      "slug": "corey/ad-creative",
+      "sha256": "0f09a356486c906a0d7f1ea87473e1c782b5f6c50ec44dc6756cd719d4de0217",
+      "bytes": 37143
+    },
+    "corey/ads/SKILL.md": {
+      "slug": "corey/ads",
+      "sha256": "abed4d7d69b8dad1de41927d36ae249c63fe86aa302cbda5113c0c4ab4263f79",
+      "bytes": 31076
+    },
+    "corey/ads/references/abm-playbook.md": {
+      "slug": "corey/ads",
+      "sha256": "acb5c89ced4497674d012d015504a5c8e17c619bd2fc1f0191d833a9957eb44a",
+      "bytes": 8100
+    },
+    "corey/ads/references/ad-copy-templates.md": {
+      "slug": "corey/ads",
+      "sha256": "853ab37e23b75aa3355bdbed9a1357948e635dbdf737be5a1a7aa0126d701206",
+      "bytes": 4821
+    },
+    "corey/ads/references/audience-targeting.md": {
+      "slug": "corey/ads",
+      "sha256": "21ed7c99fb1124ca38635d6f313cc2f3ca49a192f390cd55293b7bd5a028e1b1",
+      "bytes": 6067
+    },
+    "corey/ads/references/audit-guardrails.md": {
+      "slug": "corey/ads",
+      "sha256": "5373841bb69dc8fa16bd3c4effff2a259712a4beaa32d7b9b745f46f1e83daa0",
+      "bytes": 8158
+    },
+    "corey/ads/references/b2b-paid-playbook.md": {
+      "slug": "corey/ads",
+      "sha256": "21dc1125905f8d985763996afb24a2bf54539330535b7b2b45c052901c5b2006",
+      "bytes": 7951
+    },
+    "corey/ads/references/creative-research-automation.md": {
+      "slug": "corey/ads",
+      "sha256": "1dd23921401b5efe2c844e17dee30d6e460da37ef0e42870f9438227d3858a19",
+      "bytes": 10459
+    },
+    "corey/ads/references/google-ads-audit-checklist.md": {
+      "slug": "corey/ads",
+      "sha256": "81fca20e69acd0ad2a2a639f95d48412d405ef67afecaa713933ca77ba914e11",
+      "bytes": 12830
+    },
+    "corey/ads/references/google-search-playbook.md": {
+      "slug": "corey/ads",
+      "sha256": "8055f63b09e4869f3a936debd403ebae6459d8089c9a48a6380a6f750900f07e",
+      "bytes": 10873
+    },
+    "corey/ads/references/linkedin-b2b-playbook.md": {
+      "slug": "corey/ads",
+      "sha256": "8f38aadbf24c1a554fbaa47bf2f24bac0c4773fa16f65d34c1c600e5e3d8a6ee",
+      "bytes": 9222
+    },
+    "corey/ads/references/meta-andromeda-playbook.md": {
+      "slug": "corey/ads",
+      "sha256": "803653f4096a3ff0b28b40d776bed777036f2cb7126575233b7574f9d3c35717",
+      "bytes": 8201
+    },
+    "corey/ads/references/meta-decision-system.md": {
+      "slug": "corey/ads",
+      "sha256": "130382166cb1caab91cde47824e599cf0e03326be38755798df84e04c7626201",
+      "bytes": 15625
+    },
+    "corey/ads/references/operating-check.md": {
+      "slug": "corey/ads",
+      "sha256": "14420af7a732cefc02873a129b6d738b82bf766b9e6154cb5873510fe55a6fe6",
+      "bytes": 7210
+    },
+    "corey/ads/references/payback-period.md": {
+      "slug": "corey/ads",
+      "sha256": "77b0f35b65b35cdee53881105a16498e3e4538b657923a176b99a19b807daba1",
+      "bytes": 6920
+    },
+    "corey/ads/references/platform-setup-checklists.md": {
+      "slug": "corey/ads",
+      "sha256": "de264906dcecb812f8ff57ad71fc05986bf5667708acb42f2769e845403969a5",
+      "bytes": 7774
+    },
+    "corey/ads/references/reading-google-ads-data.md": {
+      "slug": "corey/ads",
+      "sha256": "e5bb10f5bd81eabaae63c005a9be8c3f70d63df60e192dcd37faf3718ff0fd09",
+      "bytes": 8750
+    },
+    "corey/ads/references/rsa-output-spec.md": {
+      "slug": "corey/ads",
+      "sha256": "285fec5c1671c9cc1a4cdfbcf06d8a54a022cbad52693941457d90e1f2c5f503",
+      "bytes": 3689
+    },
+    "corey/cold-email/SKILL.md": {
+      "slug": "corey/cold-email",
+      "sha256": "329849d503883f364dbc94c5ce9d46683b335d4c3599d8cffa89be2d5dad594a",
+      "bytes": 12574
+    },
+    "corey/cold-email/references/benchmarks.md": {
+      "slug": "corey/cold-email",
+      "sha256": "97591ba8256dd0486f494ef22c580f08445dda3d9deb58395d89c1b6435ae95d",
+      "bytes": 6578
+    },
+    "corey/cold-email/references/deliverability.md": {
+      "slug": "corey/cold-email",
+      "sha256": "539d55150c8be7b9cc893701d4f8c91837a471ab4d21fc3bd721f77bc2fc5edc",
+      "bytes": 8286
+    },
+    "corey/cold-email/references/follow-up-sequences.md": {
+      "slug": "corey/cold-email",
+      "sha256": "a72408232976f7af74a3ea4bc03f93bf34e7dc44fb7dabd2f1f56a24b8a3f664",
+      "bytes": 3947
+    },
+    "corey/cold-email/references/frameworks.md": {
+      "slug": "corey/cold-email",
+      "sha256": "15f24de52a2be96fc051fa867ce2a626e79a4433a111a894e68e9f4cf1e9fb3b",
+      "bytes": 5778
+    },
+    "corey/cold-email/references/linkedin-outreach.md": {
+      "slug": "corey/cold-email",
+      "sha256": "c95ba4c785bafccfffd98c6d850c20ea674cac1b18fa817d3f4dce23ed159ba5",
+      "bytes": 5750
+    },
+    "corey/cold-email/references/multichannel-cadence.md": {
+      "slug": "corey/cold-email",
+      "sha256": "3189071b3afb7dfbd480d2e5c9835867e757fa1cad783b2e7c3f63da3ffe1e76",
+      "bytes": 5481
+    },
+    "corey/cold-email/references/outbound-plays.md": {
+      "slug": "corey/cold-email",
+      "sha256": "d48f43c90b811b1124f2cd23447854a62196c9fce45248662eaede722542f44f",
+      "bytes": 6113
+    },
+    "corey/cold-email/references/personalization.md": {
+      "slug": "corey/cold-email",
+      "sha256": "9d5368645025aa632316b3c7de999762e2f8743fb54aae0b59adfa011b212c5a",
+      "bytes": 5238
+    },
+    "corey/cold-email/references/reply-handling.md": {
+      "slug": "corey/cold-email",
+      "sha256": "fa2a5e020a0206ffba29093b54bd7977ebe6d3e34a6ae323b34ce86ce1604da4",
+      "bytes": 4648
+    },
+    "corey/cold-email/references/subject-lines.md": {
+      "slug": "corey/cold-email",
+      "sha256": "f71f31b1151d972bb19ff03791ffb9d24941a8ccea8b913e5a5c7aca439b45ce",
+      "bytes": 3015
+    },
+    "corey/content-strategy/SKILL.md": {
+      "slug": "corey/content-strategy",
+      "sha256": "6bc1c8df711a6c9466e312dca9c99a895bd76989b7a52d0f39dca340db3bc5f5",
+      "bytes": 19040
+    },
+    "corey/content-strategy/references/content-distribution.md": {
+      "slug": "corey/content-strategy",
+      "sha256": "1861a1aab0627ab29c279000879a9889242da1ba85e677acdc759c66a6241778",
+      "bytes": 5576
+    },
+    "corey/content-strategy/references/headless-cms.md": {
+      "slug": "corey/content-strategy",
+      "sha256": "efc796ae9596d1efcb876683db2d9b7c10c83e76e1cb69e527097907d5b4fc3f",
+      "bytes": 8583
+    },
+    "corey/copy-editing/SKILL.md": {
+      "slug": "corey/copy-editing",
+      "sha256": "ef6bf9e792edac9ff524576a7eea6980fd13e605e5561736b045136341cde63e",
+      "bytes": 17963
+    },
+    "corey/copy-editing/references/checklist.md": {
+      "slug": "corey/copy-editing",
+      "sha256": "4cf94c922286223681fc53721fcc65ae7299f1e36e797e7397d369d674580c60",
+      "bytes": 4505
+    },
+    "corey/copy-editing/references/content-refresh.md": {
+      "slug": "corey/copy-editing",
+      "sha256": "ba73cdf278fe6b552eee27eb1452494f11f9d17ef67d720657e0982f76fb961b",
+      "bytes": 4662
+    },
+    "corey/copy-editing/references/plain-english-alternatives.md": {
+      "slug": "corey/copy-editing",
+      "sha256": "df4f820d4c63ae8a517c64a243c101658352cd07d002355bf3c97de0a00f3775",
+      "bytes": 8258
+    },
+    "corey/copywriting/SKILL.md": {
+      "slug": "corey/copywriting",
+      "sha256": "86dc0466493e8ac59ab17a8f28fd1403e2a322921ed2a8f96b2d0c442ad99d01",
+      "bytes": 15238
+    },
+    "corey/copywriting/references/ai-tells.md": {
+      "slug": "corey/copywriting",
+      "sha256": "b98c3a19b3a75c714d69e80a0076e4c07244b0e833c2ce81ff2631224fb7f7b2",
+      "bytes": 20804
+    },
+    "corey/copywriting/references/copy-frameworks.md": {
+      "slug": "corey/copywriting",
+      "sha256": "4db06c481a904be3e4571ad8f671532c97ec186ddf0fb8aee3e3a56ef8e3d441",
+      "bytes": 14409
+    },
+    "corey/copywriting/references/natural-transitions.md": {
+      "slug": "corey/copywriting",
+      "sha256": "9bd61b0de5be2c4de4ce130c68236b4f290b12737823827a458bb2b4c8584683",
+      "bytes": 5561
+    },
+    "corey/emails/SKILL.md": {
+      "slug": "corey/emails",
+      "sha256": "5687682141748000282747e85ef6501c0ad4c78731e138afc9b712ebb91ae750",
+      "bytes": 11226
+    },
+    "corey/emails/references/copy-guidelines.md": {
+      "slug": "corey/emails",
+      "sha256": "c0295eead3210e7ffb214f545a960ffcc126b211732f1b468776fbb84cf720e5",
+      "bytes": 2429
+    },
+    "corey/emails/references/email-types.md": {
+      "slug": "corey/emails",
+      "sha256": "a5dd4f0555a7b21d2ff426948d15657825b9d16265652563f5e272d2e1879bfd",
+      "bytes": 14250
+    },
+    "corey/emails/references/sequence-templates.md": {
+      "slug": "corey/emails",
+      "sha256": "f8f318f10e29abcd009cbee29e2bd178981d96c973099b508d30af6c10ab8d79",
+      "bytes": 3909
+    },
+    "corey/influencer-marketing/SKILL.md": {
+      "slug": "corey/influencer-marketing",
+      "sha256": "367e9ee7a88ca9280206858e76d795dc89eaea2a2ddaa6786ece8a089c11e4e5",
+      "bytes": 19786
+    },
+    "corey/influencer-marketing/references/newsletter-sponsorships.md": {
+      "slug": "corey/influencer-marketing",
+      "sha256": "57b9dc26204957bf9bd53ea3e4f739bafe949b1336c3e227ce3a0b563776e46d",
+      "bytes": 6166
+    },
+    "corey/influencer-marketing/references/paid-ads-creator-program.md": {
+      "slug": "corey/influencer-marketing",
+      "sha256": "85b6fde260cd1e0950dc6c54982577ed90a0262a62a7753626c0f888d0cc0a2e",
+      "bytes": 7150
+    },
+    "corey/influencer-marketing/references/telegram-channels.md": {
+      "slug": "corey/influencer-marketing",
+      "sha256": "3a820b156847fe748ae47c1c783e39d6436493c2b55f428cfa19f69d78b5d8d5",
+      "bytes": 8229
+    },
+    "corey/influencer-marketing/references/ugc-creator-program.md": {
+      "slug": "corey/influencer-marketing",
+      "sha256": "8bb429d14c0e6a7f631a79652152de67a19e071c82d9a7b55543fd0cc7ad038b",
+      "bytes": 8908
+    },
+    "corey/launch/SKILL.md": {
+      "slug": "corey/launch",
+      "sha256": "9d93f17367df59103fd932462cb170d1cfa5561d44e00423a52f7dadbce1bc3d",
+      "bytes": 15250
+    },
+    "corey/launch/references/shipped-changes.md": {
+      "slug": "corey/launch",
+      "sha256": "873c79d17d3f428147348a9cc2a5e3d6bb8282cf13fc8a143d539840e8abaa96",
+      "bytes": 4703
+    },
+    "corey/launch/references/site-launch-qa.md": {
+      "slug": "corey/launch",
+      "sha256": "aac0447d0d518468e86e971f4e781b61ee05e81dada402e2edcef709cc6418ab",
+      "bytes": 3793
+    },
+    "corey/lead-magnets/SKILL.md": {
+      "slug": "corey/lead-magnets",
+      "sha256": "858b6c0735e7c79b191416344eb3bb57cfdc2743ddc9d50b4bcbef820a9e98e1",
+      "bytes": 10863
+    },
+    "corey/lead-magnets/references/benchmarks.md": {
+      "slug": "corey/lead-magnets",
+      "sha256": "becdf4bcde17e788ead10794c797294548c712ea1074e042336da93433a61187",
+      "bytes": 4234
+    },
+    "corey/lead-magnets/references/content-to-skill-corpus-design.md": {
+      "slug": "corey/lead-magnets",
+      "sha256": "63ecb58aaa18ebcacfbc4cdefdc8075a3f33793a59c79fa73b784ad0dfa93881",
+      "bytes": 5008
+    },
+    "corey/lead-magnets/references/content-to-skill-release.md": {
+      "slug": "corey/lead-magnets",
+      "sha256": "87bcc9218232b73b824e8cebac1e64deacffa755779ce2cc0db799c92873c891",
+      "bytes": 4792
+    },
+    "corey/lead-magnets/references/content-to-skill.md": {
+      "slug": "corey/lead-magnets",
+      "sha256": "dacbfff6d538ee37167f20034165dbf3a273d8bd1607def6450c649e40ebafa9",
+      "bytes": 8406
+    },
+    "corey/lead-magnets/references/format-guide.md": {
+      "slug": "corey/lead-magnets",
+      "sha256": "401f65d709cefbd7ee2df11273e0b616ec50e37e71d914556c800067fdcdef8e",
+      "bytes": 5826
+    },
+    "corey/marketing-council/SKILL.md": {
+      "slug": "corey/marketing-council",
+      "sha256": "527ae7ff801abc03b7dec7ab70132a1a70909988271f6deb3938b27d113484e1",
+      "bytes": 11993
+    },
+    "corey/marketing-council/references/advisor-template.md": {
+      "slug": "corey/marketing-council",
+      "sha256": "e748d9f91d5b663c3cc0165c83a117833b0392fbf6c77b5a2107c49b0edd3c51",
+      "bytes": 2112
+    },
+    "corey/marketing-loops/SKILL.md": {
+      "slug": "corey/marketing-loops",
+      "sha256": "a6733b6908deb4e0095fdf7cecb535f64d8fcf8b322574945ce85ece97897611",
+      "bytes": 9589
+    },
+    "corey/marketing-loops/references/loop-catalog.md": {
+      "slug": "corey/marketing-loops",
+      "sha256": "a5806f0fd20c8a5a9a0692f7076fdf5b2dd1b865b8f61a84b51b18f2b9a231a7",
+      "bytes": 71158
+    },
+    "corey/marketing-loops/references/loop-guardrails.md": {
+      "slug": "corey/marketing-loops",
+      "sha256": "a93cdb67d28773d72e789c937a26f3062129c8a0076018ac24269d52e7a31e46",
+      "bytes": 4998
+    },
+    "corey/marketing-loops/references/loop-orchestration.md": {
+      "slug": "corey/marketing-loops",
+      "sha256": "8ef60ebde4fec8ef4f94fb6d087ddac5e311c0c3c298015f681382fe735ca1d6",
+      "bytes": 5333
+    },
+    "corey/marketing-loops/references/loop-state.md": {
+      "slug": "corey/marketing-loops",
+      "sha256": "4ffe822756019407babc4a3cb337be160362ad88b41919cb70d1d039a76e2c15",
+      "bytes": 5868
+    },
+    "corey/marketing-loops/references/loop-template.md": {
+      "slug": "corey/marketing-loops",
+      "sha256": "695fde57b9b0735e49b5fc718b0e8eb726808c08b19bea89056f8913cf1bff26",
+      "bytes": 5122
+    },
+    "corey/marketing-loops/references/outbound-operator.md": {
+      "slug": "corey/marketing-loops",
+      "sha256": "f2a455ad0d493c01b1c4cc3fca83aa85762529c32f6fdd8dcd8a64b08bccd593",
+      "bytes": 5180
+    },
+    "corey/marketing-loops/references/seo-operator.md": {
+      "slug": "corey/marketing-loops",
+      "sha256": "5b3b6c3bbc2af2f07d31bc23eefe2558a0b3aca23c8f88f156a4cff14d2f5a45",
+      "bytes": 8377
+    },
+    "corey/marketing-psychology/SKILL.md": {
+      "slug": "corey/marketing-psychology",
+      "sha256": "755efd52954ecbbddc6fd0fe07cfa4999b63544bf716f2b5587a50c6f26228c0",
+      "bytes": 21597
+    },
+    "corey/offers/SKILL.md": {
+      "slug": "corey/offers",
+      "sha256": "d5de835c90e65c9fc117508760ca6df5d8d0ab546ffe6933beab089c944ba71c",
+      "bytes": 9593
+    },
+    "corey/offers/references/bonus-stacking.md": {
+      "slug": "corey/offers",
+      "sha256": "872abbfd14501fd0b097f5ae62b9931571152d43b6690b57df5e65ab48aedfbd",
+      "bytes": 7758
+    },
+    "corey/offers/references/examples.md": {
+      "slug": "corey/offers",
+      "sha256": "f1033e181845effe8c659800aaf68523686be6bdcb1c5e256c87008e8ea638af",
+      "bytes": 10203
+    },
+    "corey/offers/references/guarantee-design.md": {
+      "slug": "corey/offers",
+      "sha256": "daa421558b664fe5a335c6cb764d47755799662c79606551a848bba864255c29",
+      "bytes": 8173
+    },
+    "corey/offers/references/offer-anatomy.md": {
+      "slug": "corey/offers",
+      "sha256": "0810080788bedc9b40dc0aba53109991aa816397f4b45e813289985eb8a64cad",
+      "bytes": 8857
+    },
+    "corey/offers/references/offer-formats.md": {
+      "slug": "corey/offers",
+      "sha256": "32988e0b187e5ef6cf6a8fa86105612852cbc8edc91eebab098d4da50464aadf",
+      "bytes": 10690
+    },
+    "corey/offers/references/saas-offers.md": {
+      "slug": "corey/offers",
+      "sha256": "1b21638f0fd2e623f638c13f4b82e2d8c8ecb79d1324f0183f8322db5f5ceea3",
+      "bytes": 7869
+    },
+    "corey/offers/references/scarcity-urgency.md": {
+      "slug": "corey/offers",
+      "sha256": "4abe51a54188e6c93feb6cface92abc5c8e03212b8ade5bd9366ed159ad3f8f8",
+      "bytes": 7106
+    },
+    "corey/offers/references/value-equation.md": {
+      "slug": "corey/offers",
+      "sha256": "4610ff358be2be643e7783884e628f01e1e0c56915a7924e5ccb92c096121eff",
+      "bytes": 7883
+    },
+    "corey/product-marketing/SKILL.md": {
+      "slug": "corey/product-marketing",
+      "sha256": "8dbccc22998b3cac194c3509fa93d119163b82c9b0a1ce573e6737e5a5ccf555",
+      "bytes": 13569
+    },
+    "corey/product-marketing/references/brand-voice.md": {
+      "slug": "corey/product-marketing",
+      "sha256": "932f3453db2761f03050792e39800150495dab449750b40913a4314ea97e7672",
+      "bytes": 8361
+    },
+    "corey/prospecting/SKILL.md": {
+      "slug": "corey/prospecting",
+      "sha256": "57d825ef97609dd3019a6c7d7c808d00b180fa7065d1a2fa507bd4133f5ff7b3",
+      "bytes": 20091
+    },
+    "corey/prospecting/references/account-research.md": {
+      "slug": "corey/prospecting",
+      "sha256": "cf09a7f41b4963d919dcdf96d659fe898a1ade5328ab481864419f6dd1d4bba9",
+      "bytes": 3771
+    },
+    "corey/prospecting/references/b2b-prospecting.md": {
+      "slug": "corey/prospecting",
+      "sha256": "b7a05da9d1584cc8d21432a43fe1ba802c4f9a6c601e3885d4117cc9d4d52f37",
+      "bytes": 4978
+    },
+    "corey/prospecting/references/compliance.md": {
+      "slug": "corey/prospecting",
+      "sha256": "ef2f869b4f1d43c0f1eb6cd63b069f7a975b732cfe607ad68378fb5353239556",
+      "bytes": 11906
+    },
+    "corey/prospecting/references/data-sources.md": {
+      "slug": "corey/prospecting",
+      "sha256": "95d7b160c6b300411cf9772adf7b1cdcccd1099af2d48692eb5f66970e6f465e",
+      "bytes": 13764
+    },
+    "corey/prospecting/references/demand-signals.md": {
+      "slug": "corey/prospecting",
+      "sha256": "489b8fb96a828578b6812bfabfbba8ce86d07545b21716a873501ba4d464f4ee",
+      "bytes": 10185
+    },
+    "corey/prospecting/references/enrichment-playbook.md": {
+      "slug": "corey/prospecting",
+      "sha256": "dcdb131d83e0a010fdbb572c828b621e9db10f96b6fafd891499683ed9a4a63c",
+      "bytes": 5290
+    },
+    "corey/prospecting/references/local-prospecting.md": {
+      "slug": "corey/prospecting",
+      "sha256": "1dd71471a3413d5b0a9d230b1e42ca95469c617285bf7e2abdfa463428367fc3",
+      "bytes": 8150
+    },
+    "corey/prospecting/references/saas-prospecting.md": {
+      "slug": "corey/prospecting",
+      "sha256": "18be53f055f3f8a2ca647dccc8d8d8d177a0df5820193463542f87fa4eeafcf8",
+      "bytes": 6045
+    },
+    "corey/prospecting/references/signal-plays.md": {
+      "slug": "corey/prospecting",
+      "sha256": "92bc98be01988dee987a8bac4c8ee7cb1de5d7be620add475956f0affbffb3c3",
+      "bytes": 24549
+    },
+    "corey/prospecting/references/sourcing-and-enrichment.md": {
+      "slug": "corey/prospecting",
+      "sha256": "d7f47cf69ee1e78bb21c50f2b0050460899f8e9e001c40261e08e38dd6fa9fbc",
+      "bytes": 6740
+    },
+    "corey/social/SKILL.md": {
+      "slug": "corey/social",
+      "sha256": "d432139c55f101161116037978f3a4e73e83019788f5de62aea05308e849e991",
+      "bytes": 19326
+    },
+    "corey/social/references/carousel-frameworks.md": {
+      "slug": "corey/social",
+      "sha256": "e703aa530ec9f68cdf5b58e8e0d4d1a5cc3f22b9e2d3e3222f16a9763d423247",
+      "bytes": 11124
+    },
+    "corey/social/references/chinese-platforms.md": {
+      "slug": "corey/social",
+      "sha256": "71e814cd2af184350f626b547ee852774f74e07e91a68f019ad7b6567770865c",
+      "bytes": 14886
+    },
+    "corey/social/references/listening-sources-template.md": {
+      "slug": "corey/social",
+      "sha256": "c68bc6f57b0a48c432b1ce72c9324d41a04d0e7784d0bab91afb4a6065a43e38",
+      "bytes": 3479
+    },
+    "corey/social/references/listening.md": {
+      "slug": "corey/social",
+      "sha256": "f0101e9401fec8a60177f922b35453ffbedc1c04c97c0ab196c7777e811fb2a8",
+      "bytes": 14476
+    },
+    "corey/social/references/platform-limits.md": {
+      "slug": "corey/social",
+      "sha256": "6ecc6b40ff82b95c48906341f7d3c58337671d4d94f624c858764f1ed5a77c3c",
+      "bytes": 2830
+    },
+    "corey/social/references/platforms.md": {
+      "slug": "corey/social",
+      "sha256": "bb8c2f466184518a1290edbea99eef6b7dcad8e1f8091453d4dc5a21831b66b9",
+      "bytes": 8434
+    },
+    "corey/social/references/post-templates.md": {
+      "slug": "corey/social",
+      "sha256": "9cca4680c95801daedfd8acadf9089d0083784c2567784888807569896f71d9b",
+      "bytes": 4016
+    },
+    "corey/social/references/reverse-engineering.md": {
+      "slug": "corey/social",
+      "sha256": "c27bef59d463b3b11331c1770f4a23e9e6bbce7d7c8db1e7f7f4f14ba206243f",
+      "bytes": 5551
+    },
+    "corey/social/references/ship-post.md": {
+      "slug": "corey/social",
+      "sha256": "b9c60b300bc72d2540aef367bb1588b0e955dc1423303c5265b27a3dfb75f9b6",
+      "bytes": 6355
+    },
+    "corey/social/references/short-form-video.md": {
+      "slug": "corey/social",
+      "sha256": "04b567900eaac90833f3abf370a3e1c4d650f83a0672108e07a7f01bde3a64ad",
+      "bytes": 10546
+    },
+    "corey/social/references/x-algorithm.md": {
+      "slug": "corey/social",
+      "sha256": "943b2c5a819aad53ebf62a1652adc47956d6fdf738e18cd98eeb609819a66180",
+      "bytes": 7113
+    },
+    "corey/video/SKILL.md": {
+      "slug": "corey/video",
+      "sha256": "cbc6483db9cd316dc49166c8ab03340c1a1fbac5ff0101b61bd2131f91aaebdd",
+      "bytes": 18638
+    },
+    "corey/video/references/ai-video-prompting.md": {
+      "slug": "corey/video",
+      "sha256": "46b14c35b6d3950ee6f9f6ca4e71860873559663fa08008ec0e13604ccaff2bd",
+      "bytes": 5248
+    },
+    "corey/video/references/code-rendered-product-films.md": {
+      "slug": "corey/video",
+      "sha256": "d16af2f7b651c38383cc6c4f869cb19dac3dcce91cddae295f72edac44d80e05",
+      "bytes": 8825
+    },
+    "corey/video/references/edit-anatomy.md": {
+      "slug": "corey/video",
+      "sha256": "3d59e1f01d46eb04bcdbf88e2165bbf5aa80f626beb955522432ec4aede3c9fb",
+      "bytes": 7593
+    },
+    "corey/video/references/product-demo-recording.md": {
+      "slug": "corey/video",
+      "sha256": "4bbc44e02f963df8c36e06d96ae195d3e8af911f604cb08fd7b7ea72c974fba5",
+      "bytes": 10635
+    },
+    "kostja/creator-program/SKILL.md": {
+      "slug": "kostja/creator-program",
+      "sha256": "0efb4642d32364ce419e8bafc0b214f1d238e34c698e0a448e7e22d0d00477f8",
+      "bytes": 4350
+    },
+    "kostja/employee-generated-content/SKILL.md": {
+      "slug": "kostja/employee-generated-content",
+      "sha256": "555324df06347f1f01ec0e48f255b2ebf14d8266d1ddbf85cbc35cf6db8a9483",
+      "bytes": 4670
+    },
+    "kostja/github/SKILL.md": {
+      "slug": "kostja/github",
+      "sha256": "176e28b97e01505f14f36a9af72f3d65d567950f6e8672f5aa41e45f1f2e83e2",
+      "bytes": 18149
+    },
+    "kostja/linkedin-ads/SKILL.md": {
+      "slug": "kostja/linkedin-ads",
+      "sha256": "3a5296518a877353d1f511b7a7083d68b7cfb71397e81404531c5e2502bf7b36",
+      "bytes": 9930
+    },
+    "kostja/linkedin/SKILL.md": {
+      "slug": "kostja/linkedin",
+      "sha256": "c7c5a88dbd05019cb0dd0625888ee299e06673b07cbd82ffce8fcb282a602425",
+      "bytes": 12108
+    },
+    "kostja/meta-ads/SKILL.md": {
+      "slug": "kostja/meta-ads",
+      "sha256": "28b114d2573e13fedb0d4066d519718b89e9f249dced5fc2acb79826c6ba1caa",
+      "bytes": 3762
+    },
+    "kostja/reddit/SKILL.md": {
+      "slug": "kostja/reddit",
+      "sha256": "191438f69e99032674b095b12f1b8ac6045d425aead6abc415272877e6d314c5",
+      "bytes": 3352
+    },
+    "kostja/tiktok-ads/SKILL.md": {
+      "slug": "kostja/tiktok-ads",
+      "sha256": "420671e2af32fb5a78ceb5b888f1fa22be6cf6a702bb2484e1d76f606d1637c6",
+      "bytes": 2736
+    },
+    "kostja/tiktok/SKILL.md": {
+      "slug": "kostja/tiktok",
+      "sha256": "c8424c6a74fd1eb86a95edeec6e312e109caed98c45fbac04e1f5d901219aacf",
+      "bytes": 2752
+    },
+    "kostja/x/SKILL.md": {
+      "slug": "kostja/x",
+      "sha256": "31b432ec3dc687d8e8ba6af9eab35469366860a2e9856a8272620004ccedbcd4",
+      "bytes": 5566
+    },
+    "kostja/youtube-ads/SKILL.md": {
+      "slug": "kostja/youtube-ads",
+      "sha256": "ae8b13ac989201e8b931d39c3495bc1848161aab44f06b42644f4e3b7cf52fce",
+      "bytes": 2647
+    },
+    "kostja/youtube/SKILL.md": {
+      "slug": "kostja/youtube",
+      "sha256": "230efcadcb11a610c1c8737296fcf84beb9488baceb368c5b1d67caff3fffacc",
+      "bytes": 4118
+    }
+  }
+}
