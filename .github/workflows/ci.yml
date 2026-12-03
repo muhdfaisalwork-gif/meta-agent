@@ -1,4 +1,4 @@
-name: Meta Nexus Agent CI & Quality Gate
+name: Social Nexus Agent CI & Quality Gate
 
 on:
   push:

@@ -1,6 +1,6 @@
-# Contributing to Meta Nexus Agent
+# Contributing to Social Nexus Agent
 
-Thank you for contributing to **Meta Nexus Agent**!
+Thank you for contributing to **Social Nexus Agent**!
 
 ## Development Setup
 1. Fork and clone the repository.
@@ -16,6 +16,6 @@ Thank you for contributing to **Meta Nexus Agent**!
    ```
 
 ## Guidelines
-- Never commit `chrome_profile/` session cookies or `.env` secrets.
-- Adhere to the **82-Rule Humanizer** for all caption and comment prompts.
-- Include unit tests in `tests/test_meta_agent.py` for new features.
+- Never commit `chrome_profile/` session cookies or `.env` API tokens.
+- Adhere to the **82-Rule Humanizer** and `ProgentPolicyGate` checks for all publish & reply paths.
+- Include unit tests in `tests/` for new connectors or features.

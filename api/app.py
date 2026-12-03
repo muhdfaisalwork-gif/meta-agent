@@ -42,8 +42,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Meta Nexus Agent - Two-Plane Social Media Autonomous Studio",
-    description="Two-Plane Rust Control Plane + Python Execution Plane Social Media Operator with Patchright, yt-dlp, FFmpeg, 82-Rule Humanizer, MCP 2026-07-28, and A2A v1.0.",
+    title="Social Nexus Agent — 9-Platform Social Media Studio",
+    description="Two-Plane Rust Control Plane + Python Execution Plane across 9 platforms (YouTube, Instagram, Facebook, Threads, WhatsApp, X, TikTok, LinkedIn, Reddit) with Unified Inbox, Revenue Outreach, 39 verified skills, MCP 2026-07-28, and A2A v1.0.",
     version="2.0.0",
     lifespan=lifespan
 )
@@ -478,8 +478,8 @@ def get_mcp_status():
 def a2a_agent_card():
     return {
         "a2aVersion": "1.0",
-        "name": "meta-nexus-social-operator",
-        "description": "Multi-platform social media, video assembly, unified inbox, sponsor and buyer acquisition agent",
+        "name": "social-nexus-agent",
+        "description": "9-platform social media agent (YouTube, Instagram, Facebook, Threads, WhatsApp, X, TikTok, LinkedIn, Reddit), video assembly, unified inbox, sponsor and buyer acquisition agent",
         "endPoint": "/a2a/v1/tasks",
         "capabilities": ["social.publish", "media.shortform.assemble", "crm.sponsor.discover", "inbox.triage"],
         "signature": {
@@ -784,7 +784,7 @@ def serve_dashboard():
     index_file = os.path.join(STATIC_DIR, "index.html")
     if os.path.exists(index_file):
         return FileResponse(index_file)
-    return {"message": "Meta Nexus Agent Studio API running."}
+    return {"message": "Social Nexus Agent Studio API running."}
 
 
 @app.get("/favicon.ico", include_in_schema=False)

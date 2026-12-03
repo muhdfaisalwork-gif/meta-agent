@@ -153,11 +153,11 @@ def test_fastapi_studio_and_mcp_server():
     assert any(t["name"] == "audit_github_seo" for t in tools)
 
 
-def test_github_seo_agent_and_license():
+def test_github_seo_agent_and_license(tmp_path):
     from core.seo.github_seo import MetaNexusGitHubSEO
-    seo_engine = MetaNexusGitHubSEO()
+    seo_engine = MetaNexusGitHubSEO(repo_dir=str(tmp_path))
 
-    # Install MIT LICENSE, CI workflow, issue templates, CONTRIBUTING.md, SECURITY.md
+    # Test community files & README generation inside isolated tmp_path (never clobbering live repo files)
     comm_res = seo_engine.generate_community_health_files()
     assert comm_res["status"] == "success"
     assert os.path.exists(os.path.join(seo_engine.repo_dir, "LICENSE"))
@@ -165,15 +165,15 @@ def test_github_seo_agent_and_license():
     assert os.path.exists(os.path.join(seo_engine.repo_dir, "SECURITY.md"))
     assert os.path.exists(os.path.join(seo_engine.repo_dir, ".github", "workflows", "ci.yml"))
 
-    # Write 100/100 SEO README.md
     readme_text = seo_engine.generate_optimized_readme()
     with open(os.path.join(seo_engine.repo_dir, "README.md"), "w", encoding="utf-8") as f:
         f.write(readme_text)
 
-    # Audit repository -> must achieve 100/100 Grade A+
-    audit = seo_engine.audit_repository()
-    assert audit["score"] == 100
-    assert audit["grade"] == "A+"
+    # Audit both generated tmp_path and live repository read-only -> both must achieve 100/100 Grade A+
+    for engine in (seo_engine, MetaNexusGitHubSEO()):
+        audit = engine.audit_repository()
+        assert audit["score"] == 100
+        assert audit["grade"] == "A+"
 
     # Verify launch packs
     packs = seo_engine.generate_launch_pack("all")

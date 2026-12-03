@@ -34,6 +34,7 @@ def test_dashboard_exposes_multiplatform_v2_tabs_and_no_ui_slop():
         'id="tab-approvals"',
         'id="tab-sheet"',
         'id="tab-seo"',
+        "Social Nexus Agent",
         "MULTI-PLATFORM v2.0",
     ):
         assert required_id in html, f"Missing multi-platform dashboard element: {required_id}"
@@ -62,7 +63,9 @@ def test_status_and_scrubber_v2_rest_endpoint():
     client = TestClient(app)
     status_res = client.get("/api/status")
     assert status_res.status_code == 200
-    assert "Multi-Platform Social Media Agent" in status_res.json()["project"]
+    proj = status_res.json()["project"]
+    assert "Social Nexus Agent" in proj
+    assert "Multi-Platform Social Media Agent" in proj
 
     scrub_res = client.post(
         "/api/v2/scrubber/check",
@@ -86,7 +89,13 @@ def test_readme_scores_100_and_avoids_ai_slop():
     assert audit["grade"] == "A+"
 
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert "Multi-Platform Social Media Agent" in readme
+    assert "Social Nexus Agent" in readme
+    assert "9-Platform Social Media Agent" in readme
+    assert "G:\\Meta agent" not in readme
+    assert "social_connectors.py" in readme
+    assert "/api/v2/inbox/reply" in readme
+    for platform_name in ("YouTube", "Instagram", "Facebook", "Threads", "WhatsApp", "X", "TikTok", "LinkedIn", "Reddit"):
+        assert platform_name in readme, f"Missing platform {platform_name} in README.md"
     lower = readme.lower()
 
     for phrase in (

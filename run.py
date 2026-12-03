@@ -28,9 +28,9 @@ def open_browser(port: int):
 
 def main():
     print("=" * 70)
-    print("  [Meta Nexus Agent] Multi-Platform Social Media Agent (v2.0)")
+    print("  [Social Nexus Agent] 9-Platform Social Media Agent (v2.0)")
     print("  [Control Plane] Rust Policy Core + MCP 2026-07-28 + A2A v1.0")
-    print("  [Execution Plane] Playwright + yt-dlp + FFmpeg + Ollama + 39 Skills")
+    print("  [Execution Plane] REST APIs + Playwright + yt-dlp + FFmpeg + 39 Skills")
     print("=" * 70)
 
     print("\n[1/4] Initializing SQLite database and seeding Story Bank...")
@@ -47,7 +47,7 @@ def main():
     port = int(os.getenv("PORT", 8005))
     host = os.getenv("HOST", "127.0.0.1")
 
-    print(f"\n[4/4] Launching Meta Nexus Studio Dashboard at http://localhost:{port}...")
+    print(f"\n[4/4] Launching Social Nexus Studio Dashboard at http://localhost:{port}...")
     threading.Thread(target=open_browser, args=(port,), daemon=True).start()
     uvicorn.run("api.app:app", host=host, port=port, log_level="info", reload=False)
 

@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report an issue with Meta Nexus Agent
+description: Report an issue with Social Nexus Agent
 labels: ["bug"]
 body:
   - type: textarea

@@ -1,13 +1,13 @@
 /**
  * @muhdfaisalwork-gif/meta-agent
- * Node.js SDK & MCP Bridge for Meta Nexus Agent (Zero-API Facebook & Instagram Autonomous Studio)
+ * Node.js SDK & MCP Bridge for Social Nexus Agent (9-Platform Social Media Agent & Studio)
  */
 
 const { spawn } = require("child_process");
 const path = require("path");
 
 const PACKAGE_NAME = "@muhdfaisalwork-gif/meta-agent";
-const VERSION = "1.0.0";
+const VERSION = "2.0.0";
 const DEFAULT_STUDIO_URL = process.env.META_AGENT_URL || "http://127.0.0.1:8005";
 
 class MetaNexusClient {
@@ -47,11 +47,25 @@ class MetaNexusClient {
     return res.json();
   }
 
-  async publishReel({ platform = "Instagram", video_id = 1, caption = null, dry_run = false } = {}) {
+  async publishReel({ platform = "Instagram", video_id = 1, caption = null, title = null, dry_run = false } = {}) {
     const res = await fetch(`${this.baseUrl}/api/publish`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ platform, video_id, caption, dry_run })
+      body: JSON.stringify({ platform, video_id, caption, title, dry_run })
+    });
+    return res.json();
+  }
+
+  async getPlatforms() {
+    const res = await fetch(`${this.baseUrl}/api/v2/platforms`);
+    return res.json();
+  }
+
+  async replyInbox(payload = {}) {
+    const res = await fetch(`${this.baseUrl}/api/v2/inbox/reply`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
     });
     return res.json();
   }
@@ -66,5 +80,6 @@ module.exports = {
   PACKAGE_NAME,
   VERSION,
   DEFAULT_STUDIO_URL,
-  MetaNexusClient
+  MetaNexusClient,
+  SocialNexusClient: MetaNexusClient
 };

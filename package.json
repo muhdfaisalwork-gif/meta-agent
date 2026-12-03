@@ -1,7 +1,7 @@
 {
   "name": "@muhdfaisalwork-gif/meta-agent",
-  "version": "1.0.0",
-  "description": "Zero-API Facebook & Instagram Autonomous Studio SDK & MCP CLI powered by Playwright Persistent Context, yt-dlp, FFmpeg, 82-Rule Humanizer, and Local Ollama.",
+  "version": "2.0.0",
+  "description": "Social Nexus Agent — Open-source 9-platform social media automation SDK & MCP CLI (YouTube, Instagram, Facebook, Threads, WhatsApp, X, TikTok, LinkedIn, Reddit) with Rust policy core, Playwright, yt-dlp, FFmpeg, 82-Rule Humanizer, and Local Ollama.",
   "main": "index.js",
   "bin": {
     "meta-agent": "./bin/cli.js",
@@ -20,14 +20,23 @@
     "registry": "https://npm.pkg.github.com"
   },
   "keywords": [
+    "social-media-agent",
     "meta-agent",
+    "youtube-automation",
     "instagram-automation",
     "facebook-automation",
+    "threads-automation",
+    "whatsapp-cloud-api",
+    "tiktok-automation",
+    "linkedin-automation",
+    "reddit-automation",
     "yt-dlp",
     "ffmpeg",
     "playwright",
     "ollama",
+    "rust",
     "mcp-server",
+    "a2a",
     "claude-mcp",
     "ai-agents"
   ],

@@ -1,14 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Master CLI & Autonomous Orchestrator (main_agent.py)
-Orchestrates all 6 phases of G:\\Meta agent:
-  01_login_setup.py            - Persistent Chrome login for Instagram & Facebook
-  02_saved_extractor.py        - Saved video scraper + yt-dlp downloader + saved_videos_log.xlsx
-  03_media_music_mixer.py      - FFmpeg audio/video mixer (20%/85% pre-mix, 15s Image+MP3 Reel, Native UI flag)
-  04_ig_publisher_commenter.py - Instagram Reel publisher + AI Commenter & Auto-Replier
-  05_fb_publisher_commenter.py - Facebook Reel publisher + AI Commenter & Auto-Replier
-  Phase 6                      - Anti-Ban Guardrails (3.5-9.2s jitter, 50-90ms typing delay, daily caps)
+Master CLI & 9-Platform Orchestrator (main_agent.py)
+Orchestrates Social Nexus Agent across YouTube, Instagram, Facebook, Threads,
+WhatsApp, X, TikTok, LinkedIn, and Reddit using MultiPlatformDispatcher,
+Playwright persistent profiles, yt-dlp, FFmpeg, 82-Rule Humanizer, and Progent guardrails.
 """
 
 import os
@@ -134,7 +130,7 @@ class MetaMasterOrchestrator:
 def main():
     from python_workers.multi_platform import MultiPlatformDispatcher
 
-    parser = argparse.ArgumentParser(description="Meta Nexus Agent - Master CLI & 9-Platform Controller")
+    parser = argparse.ArgumentParser(description="Social Nexus Agent - Master CLI & 9-Platform Controller")
     parser.add_argument("--status", action="store_true", help="Show full Meta Agent status, sheet counts, and rate limits")
     parser.add_argument("--login", action="store_true", help="Run Phase 1: Interactive Chrome Login Setup across all platforms")
     parser.add_argument("--extract", action="store_true", help="Run Phase 2: Scrape Saved Videos + yt-dlp + Update Excel Sheet")
